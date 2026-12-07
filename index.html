@@ -1685,6 +1685,29 @@ textarea.inp{min-height:76px;resize:vertical}
         </div>
 
         <div class="card-box">
+          <div class="section-kicker">KEAMANAN ADMIN</div>
+          <h2>Ganti Password / PIN Admin</h2>
+          <p class="muted">Setelah diganti, login admin memakai PIN baru. Gunakan minimal 6 karakter dan jangan bagikan kepada guru.</p>
+          <div class="grid-3">
+            <div>
+              <label class="form-lbl">Password / PIN Lama *</label>
+              <input id="adm_pin_lama" type="password" class="inp" autocomplete="current-password">
+            </div>
+            <div>
+              <label class="form-lbl">Password / PIN Baru *</label>
+              <input id="adm_pin_baru" type="password" class="inp" autocomplete="new-password">
+            </div>
+            <div>
+              <label class="form-lbl">Ulangi PIN Baru *</label>
+              <input id="adm_pin_ulang" type="password" class="inp" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:14px">
+            <button type="button" class="btn-app amber" onclick="changeAdminPin()">Simpan PIN Admin Baru</button>
+          </div>
+        </div>
+
+        <div class="card-box">
           <div class="section-kicker">TAMBAH / PERBARUI AKUN GURU</div>
           <h2>Daftarkan Guru Baru</h2>
           <div class="grid-2">
@@ -2194,6 +2217,34 @@ async function deleteGuruAccount(kode){
   saveCustomAccounts(custom);
   renderGuruAccounts();
   showToast("Akun guru berhasil dihapus.");
+}
+
+function changeAdminPin(){
+  if(!activeUser || !activeUser.isAdmin){
+    showToast("Hanya Admin Sekolah yang dapat mengganti PIN.", true);
+    return;
+  }
+  const lama = (document.getElementById("adm_pin_lama").value || "").trim();
+  const baru = (document.getElementById("adm_pin_baru").value || "").trim();
+  const ulang = (document.getElementById("adm_pin_ulang").value || "").trim();
+  const all = getAllAccounts();
+  const acc = all[activeUser.kode];
+  if(!acc){showToast("Akun admin tidak ditemukan.", true);return;}
+  if(!lama || !baru || !ulang){showToast("Semua kolom PIN wajib diisi.", true);return;}
+  if(lama !== acc.pin){showToast("PIN lama tidak sesuai.", true);return;}
+  if(baru.length < 6){showToast("PIN baru minimal 6 karakter.", true);return;}
+  if(baru !== ulang){showToast("Konfirmasi PIN baru tidak sama.", true);return;}
+  if(baru === lama){showToast("PIN baru harus berbeda dari PIN lama.", true);return;}
+
+  let custom = {};
+  try{ custom = JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY)) || {}; }catch(e){}
+  custom[acc.kode] = {...acc, pin: baru, isAdmin: true};
+  saveCustomAccounts(custom);
+  activeUser = custom[acc.kode];
+
+  ["adm_pin_lama","adm_pin_baru","adm_pin_ulang"].forEach(id => document.getElementById(id).value = "");
+  renderGuruAccounts();
+  showToast("PIN admin berhasil diubah.");
 }
 
 function renderGuruAccounts(){

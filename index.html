@@ -1042,9 +1042,6 @@ textarea.inp{min-height:76px;resize:vertical}
         MASUK APLIKASI
       </button>
     </form>
-    <div style="margin-top:10px;text-align:center;font-size:11.5px;color:#cbd5e1">
-      Default Login: Kode <b>PAUD2026</b> &bull; PIN <b>123456</b>
-    </div>
     <div class="auth-card-copyright">&copy; 2026 Dee 4 Merembu &bull; All Rights Reserved</div>
   </div>
 </section>
@@ -2119,7 +2116,7 @@ function handleLogin(e){
   const accounts = getAllAccounts();
   const acc = accounts[kode];
   if(!acc || acc.pin !== pin){
-    showToast("Kode pengguna atau Password/PIN salah. Default: PAUD2026 / 123456.", true);
+    showToast("Kode pengguna atau Password/PIN salah.", true);
     return;
   }
   enterApp(acc);

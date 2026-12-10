@@ -1365,9 +1365,8 @@ textarea.inp{min-height:76px;resize:vertical}
           <!-- Indikator & Saran Otomatis jika Deskripsi Panjang -->
           <div id="longDescAlertRapor" class="long-desc-alert hidden">
             <div id="longDescAlertMsg">
-              Deskripsi rapor cukup panjang. Gunakan kertas <b>F4 (215 × 330 mm)</b> atau ukuran huruf <b>9.0–9.5 pt</b> agar alur halaman cetak lebih efisien dan tetap tidak terpotong.
+              Peringatan akan muncul di sini jika catatan terlalu panjang untuk muat di halaman rapor.
             </div>
-            <button type="button" class="btn-app sm amber" onclick="applyLongDescRecommendation()">Sesuaikan ke F4 &amp; 9.5pt</button>
           </div>
 
           <div style="margin-top:12px;padding:10px 12px;background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.38);border-radius:11px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -2881,20 +2880,26 @@ function hitungUmurDetail(tglLahir, tglRapor){
   }catch(e){return "-";}
 }
 
-function evaluateLongDescriptionForRapor(s, paper){
+function evaluateLongDescriptionForRapor(){
   const alertBox = document.getElementById("longDescAlertRapor");
   const alertMsg = document.getElementById("longDescAlertMsg");
-  if(!alertBox || !alertMsg || !s) return;
-
-  const catatanStr = Object.values(s.catatan || {}).join(" ");
-  const totalLen = String(s.kokur || "").length + String(s.pesan || "").length + catatanStr.length + String(s.prestasi || "").length;
-  const pt = parseFloat((db && db.sekolah && db.sekolah.fontSizePt) || 10);
-
-  if(totalLen >= 950){
+  if(!alertBox || !alertMsg) return;
+  const paper = document.getElementById("selPaperRapor").value || "A4";
+  const targetMm = {A4:296, F4:329, Legal:355}[paper] || 296;
+  const targetPx = targetMm * 96 / 25.4;
+  const problems = [];
+  document.querySelectorAll("#raporStage .rapor-sheet").forEach((sheet, i) => {
+    const over = sheet.offsetHeight - targetPx;
+    if(over > 2){
+      const lh = parseFloat(getComputedStyle(sheet).lineHeight) || 16;
+      const baris = Math.max(1, Math.ceil(over / lh));
+      const hal = (i % 2) + 1;
+      problems.push(`halaman ${hal} kelebihan sekitar <b>${baris} baris</b>`);
+    }
+  });
+  if(problems.length){
     alertBox.classList.remove("hidden");
-    const saranKertas = paper === "A4" ? "Disarankan menggunakan kertas <b>F4 (215 × 330 mm)</b>" : "Kertas <b>F4</b> sudah aktif";
-    const saranFont = pt > 9.5 ? `dan ukuran huruf <b>9.5 pt</b>` : `dan ukuran huruf saat ini (<b>${pt.toFixed(1)} pt</b>) sudah ringkas`;
-    alertMsg.innerHTML = `<b>Deskripsi Rapor Panjang (${totalLen.toLocaleString("id-ID")} karakter):</b> ${saranKertas} ${saranFont}. Layout otomatis memanjang agar tidak ada teks terpotong.`;
+    alertMsg.innerHTML = `<b>Teks terlalu panjang untuk kertas ${paper}:</b> ${problems.join("; ")}. Format halaman dikunci agar tidak berubah, jadi bagian yang melebihi tidak akan ikut tercetak dengan rapi. Mohon <b>perpendek</b> catatan (Informasi Mengenai Perkembangan Anak / Catatan &amp; Tindak Lanjut Guru), atau <b>pindahkan</b> sebagian ke bagian lain, lalu cek pratinjau lagi.`;
   }else{
     alertBox.classList.add("hidden");
   }
@@ -3214,8 +3219,8 @@ function renderRaporPreview(){
   if(!s){stage.innerHTML = `<div class="card-box" style="max-width:520px;margin:0 auto"><p class="muted">Belum ada data siswa. Silakan tambah siswa atau klik "Isi Data Contoh" di Dashboard.</p></div>`;return;}
   const includeCover = document.getElementById("chkIncludeCover").checked;
   const paper = document.getElementById("selPaperRapor").value || "A4";
-  evaluateLongDescriptionForRapor(s, paper);
   stage.innerHTML = buildStudentBundleHTML(s, includeCover, paper);
+  evaluateLongDescriptionForRapor();
   setGuideOffsetMm(guideOffsetMm);
   toggleGuides();
 }
@@ -3233,6 +3238,7 @@ function printAllRapor(){
   document.getElementById("raporStage").innerHTML = db.siswa.map(s => buildStudentBundleHTML(s, includeCover, paper)).join("");
   setGuideOffsetMm(guideOffsetMm);
   toggleGuides();
+  evaluateLongDescriptionForRapor();
   setTimeout(() => window.print(), 150);
 }
 

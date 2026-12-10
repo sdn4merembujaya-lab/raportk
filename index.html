@@ -403,7 +403,7 @@ textarea.inp{min-height:76px;resize:vertical}
   font-weight:750;background:rgba(245,158,11,.22);color:#fbbf24;border:1px solid rgba(251,191,36,.35);margin-left:5px;
 }
 
-/* Penilaian Card & Integrasi TP */
+/* Penilaian Card */
 .nilai-dark-box{background:rgba(22, 12, 38, 0.85);border:1px solid rgba(251,191,36,.25);color:#f8fafc;border-radius:18px;padding:18px}
 .nilai-dark-box h2{color:#fff}
 .nilai-dark-box .form-lbl{color:#e2e8f0}
@@ -417,99 +417,15 @@ textarea.inp{min-height:76px;resize:vertical}
 }
 .dim-tab.on{background:linear-gradient(100deg,#f59e0b,#ec4899);border-color:#fbbf24;color:#fff}
 .dim-tab span{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.22);font-size:11.5px}
-.ind-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.ind-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
 .ind-row:last-of-type{border-bottom:0}
-.ind-text{flex:1 1 320px;font-size:13.5px;line-height:1.45;color:#f8fafc}
-.seg-pills{display:flex;gap:6px;flex-wrap:wrap;align-self:center}
+.ind-text{flex:1 1 260px;font-size:13.5px;line-height:1.45;color:#f8fafc}
+.seg-pills{display:flex;gap:6px;flex-wrap:wrap}
 .pill-opt{cursor:pointer;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.25);color:#e2e8f0;font-size:12px;font-weight:800;user-select:none;transition:.15s}
 .pill-opt.BB.checked{background:#ef4444;border-color:#ef4444;color:#fff}
 .pill-opt.MB.checked{background:#f59e0b;border-color:#f59e0b;color:#fff}
 .pill-opt.BSH.checked{background:#3b82f6;border-color:#3b82f6;color:#fff}
 .pill-opt.BSB.checked{background:#22c55e;border-color:#22c55e;color:#fff}
-
-.tp-class-banner{
-  background:rgba(245,158,11,.13);
-  border:1px solid rgba(251,191,36,.35);
-  border-radius:12px;
-  padding:11px 14px;
-  margin-bottom:14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.tp-class-banner strong{color:#fbbf24;font-size:13.5px}
-.tp-existing-preview{
-  background:rgba(15, 23, 42, 0.72);
-  border:1px solid rgba(56, 189, 248, 0.35);
-  border-radius:12px;
-  padding:12px 14px;
-  margin-bottom:14px;
-}
-.tp-existing-title{
-  font-size:12px;
-  font-weight:800;
-  color:#7dd3fc;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  margin-bottom:6px;
-}
-.tp-existing-desc{
-  font-size:13px;
-  line-height:1.5;
-  color:#e2e8f0;
-  margin:0;
-}
-.tp-code-badge{
-  display:inline-block;
-  padding:2px 8px;
-  border-radius:6px;
-  font-size:11px;
-  font-weight:800;
-  background:rgba(168,85,247,.25);
-  color:#f0abfc;
-  border:1px solid rgba(240,171,252,.35);
-  margin-right:6px;
-}
-.tp-detail-sub{
-  font-size:12px;
-  color:#cbd5e1;
-  margin-top:4px;
-  line-height:1.42;
-}
-.tp-meta-chips{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  margin-top:7px;
-}
-.tp-chip{
-  display:inline-flex;
-  align-items:center;
-  padding:2px 8px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:700;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(251,191,36,.24);
-  color:#fde68a;
-}
-.tp-rekap-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-  margin-bottom:14px;
-}
-@media(max-width:720px){.tp-rekap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tp-rekap-box{
-  background:rgba(14, 8, 28, 0.72);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:10px;
-  padding:9px 11px;
-}
-.tp-rekap-box span{display:block;font-size:11px;color:#cbd5e1;font-weight:700}
-.tp-rekap-box strong{display:block;font-size:17px;color:#fff;margin-top:2px}
 
 /* 3. DOKUMEN RAPOR (SAMPUL UNGU-EMAS + DATA DIRI + ISI RAPOR FLEKSIBEL ANTI-POTONG) */
 .preview-stage{
@@ -536,6 +452,7 @@ textarea.inp{min-height:76px;resize:vertical}
 .paper-F4 .doc-sheet{width:215mm;min-height:329mm}
 .paper-Legal .doc-sheet{width:216mm;min-height:355mm}
 
+/* Gunakan min-height pada rapor-sheet & biodata-sheet agar deskripsi panjang mengalir alami tanpa terpotong */
 .paper-A4 .cover-sheet{height:296mm}
 .paper-F4 .cover-sheet{height:329mm}
 .paper-Legal .cover-sheet{height:355mm}
@@ -602,7 +519,7 @@ textarea.inp{min-height:76px;resize:vertical}
 
 /* HALAMAN 2: DATA DIRI ANAK */
 .biodata-sheet{
-  padding:15mm 18mm 15mm;
+  padding:13mm 13mm 16mm;
   font-family:var(--doc-font-family);
   font-size:var(--doc-font-size);
   line-height:var(--doc-line-height);
@@ -634,9 +551,9 @@ textarea.inp{min-height:76px;resize:vertical}
 }
 .bio-kepsek-block{text-align:left;min-width:210px;line-height:1.4}
 
-/* HALAMAN 3+: ISI LAPORAN PERKEMBANGAN PESERTA DIDIK */
+/* HALAMAN 3+: ISI LAPORAN PERKEMBANGAN PESERTA DIDIK (ANTI-POTONG DESKRIPSI PANJANG) */
 .rapor-sheet{
-  padding:13mm 15mm 12mm;
+  padding:13mm 13mm 14mm;
   font-family:var(--doc-font-family);
   font-size:var(--doc-font-size);
   line-height:var(--doc-line-height);
@@ -673,6 +590,7 @@ textarea.inp{min-height:76px;resize:vertical}
 .id-grid td.id-lbl-r{width:92px}
 .id-grid td.id-val-r{width:175px;white-space:nowrap}
 
+/* Kontainer deskripsi panjang fleksibel: break-inside: auto agar tidak terpotong paksa */
 .cap-card{
   border:1.2px solid #334155;
   margin-bottom:9px;
@@ -749,191 +667,37 @@ textarea.inp{min-height:76px;resize:vertical}
 }
 
 /* 4. SERTIFIKAT & PIAGAM LOMBA ANAK */
-.piagam-sheet{
-  padding:8.5mm;
-  display:flex;
-  flex-direction:column;
-  font-family:var(--doc-font-family);
-  position:relative;
-  overflow:hidden;
-  -webkit-print-color-adjust:exact;
-  print-color-adjust:exact;
-}
+.piagam-sheet{padding:8mm;display:flex;flex-direction:column;font-family:var(--doc-font-family);position:relative;overflow:hidden}
 .paper-A4.orient-landscape .piagam-sheet{width:296mm;min-height:209mm}
 .paper-F4.orient-landscape .piagam-sheet{width:329mm;min-height:214mm}
 .paper-Legal.orient-landscape .piagam-sheet{width:355mm;min-height:215mm}
 .paper-A4.orient-portrait .piagam-sheet{width:210mm;min-height:296mm}
 .paper-F4.orient-portrait .piagam-sheet{width:215mm;min-height:329mm}
 .paper-Legal.orient-portrait .piagam-sheet{width:216mm;min-height:355mm}
-
-.piagam-border-svg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:1;
-}
-
-.piagam-frame{
-  flex:1;
-  padding:11mm 16mm;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:space-between;
-  text-align:center;
-  position:relative;
-  z-index:2;
-  border-radius:12px;
-  min-height:0;
-}
-
-.pg-corner{
-  position:absolute;
-  width:56px;
-  height:56px;
-  pointer-events:none;
-  z-index:3;
-}
-.pg-corner.tl{top:7px;left:7px}
-.pg-corner.tr{top:7px;right:7px;transform:scaleX(-1)}
-.pg-corner.bl{bottom:7px;left:7px;transform:scaleY(-1)}
-.pg-corner.br{bottom:7px;right:7px;transform:scale(-1,-1)}
-
-/* Background piagam kustom (upload gambar sendiri), ukuran mengikuti A4/F4 */
-.piagam-sheet.has-bg{
-  background-size:100% 100%;
-  background-position:center;
-  background-repeat:no-repeat;
-  background-color:#ffffff;
-}
-.piagam-sheet.has-bg .piagam-frame{
-  background:rgba(255,255,255,.84)!important;
-  border-radius:14px;
-}
-
-/* m1: Ceria Pelangi & Bintang */
-.pg-m1{
-  background:linear-gradient(135deg,#fde047 0%,#f472b6 34%,#38bdf8 68%,#4ade80 100%);
-  border-radius:16px;
-}
-.pg-m1 .piagam-frame{
-  background:radial-gradient(circle at 50% 45%, #ffffff 0%, #fffbeb 76%, #fef3c7 100%);
-  border:3.5px dashed #f59e0b;
-  box-shadow:inset 0 0 0 3px #ec4899, inset 0 0 0 6px rgba(56,189,248,.45);
-}
-
-/* m2: Royal Ungu & Emas Nusantara */
-.pg-m2{
-  background:linear-gradient(135deg,#2e1065 0%,#6b21a8 52%,#b45309 100%);
-  border-radius:10px;
-}
-.pg-m2 .piagam-frame{
-  background:radial-gradient(circle at 50% 42%, #fffdf8 0%, #fef9e7 75%, #fde68a 100%);
-  border:5px double #b45309;
-  box-shadow:inset 0 0 0 2.5px #6b21a8, inset 0 0 0 5px #f59e0b;
-}
-
-/* m3: Taman Hijau & Medali Emas */
-.pg-m3{
-  background:linear-gradient(135deg,#047857 0%,#10b981 52%,#eab308 100%);
-  border-radius:14px;
-}
-.pg-m3 .piagam-frame{
-  background:radial-gradient(circle at 50% 48%, #ffffff 0%, #f0fdf4 78%, #dcfce7 100%);
-  border:4px solid #047857;
-  box-shadow:inset 0 0 0 2.5px #eab308, inset 0 0 0 5.5px rgba(16,185,129,.35);
-}
-
-/* m4: Emas Klasik & Batik Kawung/Sulur */
-.pg-m4{
-  background:linear-gradient(135deg,#78350f 0%,#b45309 38%,#f59e0b 72%,#92400e 100%);
-  border-radius:8px;
-}
-.pg-m4 .piagam-frame{
-  background:radial-gradient(circle at 50% 50%, #ffffff 0%, #fffbeb 82%, #fef08a 100%);
-  border:5px solid #92400e;
-  box-shadow:inset 0 0 0 2px #fbbf24, inset 0 0 0 5px #78350f, inset 0 0 0 7px #f59e0b;
-}
-
-/* m5: Langit Biru & Awan Bintang */
-.pg-m5{
-  background:linear-gradient(135deg,#0284c7 0%,#38bdf8 50%,#818cf8 100%);
-  border-radius:18px;
-}
-.pg-m5 .piagam-frame{
-  background:radial-gradient(circle at 50% 42%, #ffffff 0%, #f0f9ff 78%, #e0f2fe 100%);
-  border:3.5px solid #0284c7;
-  box-shadow:inset 0 0 0 2.5px #38bdf8, inset 0 0 0 5.5px #fde047;
-}
-
-/* m6: Nusantara Merah-Emas Prestasi */
-.pg-m6{
-  background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 48%,#d97706 100%);
-  border-radius:10px;
-}
-.pg-m6 .piagam-frame{
-  background:radial-gradient(circle at 50% 45%, #ffffff 0%, #fffaf5 78%, #fef3c7 100%);
-  border:4.5px solid #991b1b;
-  box-shadow:inset 0 0 0 2.5px #f59e0b, inset 0 0 0 5px #7f1d1d;
-}
-
+.piagam-frame{flex:1;padding:9mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;position:relative;z-index:2}
+.pg-corner{position:absolute;width:52px;height:52px;pointer-events:none;z-index:3}
+.pg-corner.tl{top:8px;left:8px}
+.pg-corner.tr{top:8px;right:8px;transform:scaleX(-1)}
+.pg-corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}
+.pg-corner.br{bottom:8px;right:8px;transform:scale(-1,-1)}
+.pg-m1{background:linear-gradient(135deg,#fde047 0%,#f472b6 35%,#38bdf8 70%,#4ade80 100%);border-radius:18px}
+.pg-m1 .piagam-frame{background:radial-gradient(circle at 50% 45%, #ffffff 0%, #fffbeb 75%, #fef3c7 100%);border:4px dashed #f59e0b;border-radius:14px;box-shadow:inset 0 0 0 3px #ec4899}
+.pg-m2{background:linear-gradient(135deg,#3b0764 0%,#7e22ce 50%,#b45309 100%)}
+.pg-m2 .piagam-frame{background:radial-gradient(circle at 50% 40%, #fffdf7 0%, #fef3c7 100%);border:6px double #b45309;box-shadow:inset 0 0 0 2px #7e22ce}
+.pg-m3{background:linear-gradient(135deg,#059669 0%,#10b981 50%,#f59e0b 100%);border-radius:16px}
+.pg-m3 .piagam-frame{background:radial-gradient(circle at 50% 50%, #ffffff 0%, #ecfdf5 85%, #d1fae5 100%);border:4px solid #047857;border-radius:12px;box-shadow:inset 0 0 0 3px #fbbf24}
 .pg-top-bar{width:100%;display:flex;align-items:center;justify-content:center;gap:14px}
 .pg-head{font-size:11.5pt;font-weight:800;letter-spacing:.12em;color:#334155;text-transform:uppercase}
-.pg-title{font-size:25.5pt;font-weight:900;letter-spacing:.07em;margin:2px 0;color:#b45309}
-.pg-m1 .pg-title{color:#db2777}
-.pg-m2 .pg-title{color:#6b21a8}
-.pg-m3 .pg-title{color:#065f46}
-.pg-m4 .pg-title{color:#92400e}
-.pg-m5 .pg-title{color:#0369a1}
-.pg-m6 .pg-title{color:#991b1b}
-
+.pg-title{font-size:26pt;font-weight:900;letter-spacing:.07em;margin:1px 0;color:#b45309}
+.pg-m1 .pg-title{color:#db2777}.pg-m2 .pg-title{color:#6b21a8}.pg-m3 .pg-title{color:#065f46}
 .pg-mid-grid{width:100%;display:flex;align-items:center;justify-content:center;gap:22px;margin:4px 0}
-.pg-kid-badge{
-  width:132px;height:132px;flex-shrink:0;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #fef08a, #fed7aa 65%, #fbcfe8 100%);
-  border:3.5px solid #f59e0b;display:flex;align-items:center;justify-content:center;padding:8px;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact;
-}
+.pg-kid-badge{width:136px;height:136px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fef08a, #fed7aa 65%, #fbcfe8 100%);border:4px solid #f59e0b;display:flex;align-items:center;justify-content:center;padding:8px}
 .pg-kid-badge svg,.pg-kid-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%}
 .pg-center-info{flex:1;max-width:68%}
-.pg-name{font-size:20.5pt;font-weight:900;color:#0f172a;border-bottom:2.5px solid #b45309;padding:2px 18px 4px;margin:2px 0;text-transform:uppercase;display:inline-block}
-.pg-m4 .pg-name,.pg-m6 .pg-name{border-bottom-color:#991b1b}
-.pg-m5 .pg-name{border-bottom-color:#0284c7}
-.pg-m3 .pg-name{border-bottom-color:#047857}
-
-.pg-predikat{
-  display:inline-block;background:linear-gradient(90deg,#fef3c7,#fde68a);
-  border:2px solid #f59e0b;color:#78350f;font-size:12pt;font-weight:900;
-  padding:5px 18px;border-radius:999px;margin:6px 0 4px;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact;
-}
-.pg-desc{font-size:10.6pt;line-height:var(--doc-line-height);color:#1e293b;margin:4px auto 0;max-width:95%;overflow-wrap:break-word}
-.pg-ttd{
-  width:100%;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  column-gap:24mm;
-  margin-top:auto;
-  padding-top:8px;
-  font-size:10pt;
-  font-family:var(--doc-font-family);
-  color:#0f172a;
-  text-align:center;
-  break-inside:avoid;
-}
-.pg-ttd-row{display:contents}
-.pg-ttd-row>div{line-height:1.35;min-height:1.35em}
-.pg-ttd-sign>div{height:64px}
-
-/* Konten utama piagam dipusatkan di area kosong antara judul dan tanda tangan */
-.piagam-frame .pg-mid-grid{
-  flex:1;
-  margin-top:auto;
-  margin-bottom:auto;
-}
-.piagam-frame .pg-ttd{margin-top:0}
+.pg-name{font-size:21pt;font-weight:900;color:#0f172a;border-bottom:2.5px solid #b45309;padding:2px 20px 4px;margin:2px 0;text-transform:uppercase;display:inline-block}
+.pg-predikat{display:inline-block;background:linear-gradient(90deg,#fef3c7,#fde68a);border:2px solid #f59e0b;color:#78350f;font-size:12.5pt;font-weight:900;padding:5px 18px;border-radius:999px;margin:6px 0 4px}
+.pg-desc{font-size:10.8pt;line-height:var(--doc-line-height);color:#1e293b;margin:4px auto 0;max-width:95%;overflow-wrap:break-word}
+.pg-ttd{width:100%;display:flex;justify-content:space-around;margin-top:4px;font-size:10pt;font-family:var(--doc-font-family);color:#0f172a;break-inside:avoid}
 
 /* 5. TOAST & MODAL */
 .toast-box{position:fixed;right:18px;bottom:18px;z-index:2000;display:flex;flex-direction:column;gap:8px;max-width:340px}
@@ -965,32 +729,89 @@ textarea.inp{min-height:76px;resize:vertical}
     height:auto!important;overflow:visible!important;
     font-family:var(--doc-font-family)!important;
     font-stretch:var(--doc-font-stretch)!important;
-    -webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
   }
-  .cover-sheet{height:290mm!important;min-height:auto!important}
-  .rapor-sheet,.biodata-sheet{height:auto!important;min-height:auto!important}
-  .piagam-sheet{
-    min-height:auto!important;
-    overflow:hidden!important;
-    -webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
-  }
-  .piagam-frame,.pg-kid-badge,.pg-predikat,.piagam-border-svg,.pg-corner{
-    -webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
-  }
-  .cap-card,.cap-card p,.info-box,.refleksi-box,.rapor-tbl{
+  .cover-sheet{overflow:hidden!important;min-height:auto!important}
+  .paper-A4 .cover-sheet{width:210mm!important;height:296mm!important}
+  .paper-F4 .cover-sheet{width:215mm!important;height:329mm!important}
+  .paper-Legal .cover-sheet{width:216mm!important;height:355mm!important}
+  .piagam-sheet{height:auto!important;min-height:auto!important}
+  .rapor-sheet,.biodata-sheet{display:flex!important;flex-direction:column!important;overflow:visible!important}
+  .paper-A4 .rapor-sheet,.paper-A4 .biodata-sheet{height:296mm!important;min-height:296mm!important}
+  .paper-F4 .rapor-sheet,.paper-F4 .biodata-sheet{height:329mm!important;min-height:329mm!important}
+  .paper-Legal .rapor-sheet,.paper-Legal .biodata-sheet{height:355mm!important;min-height:355mm!important}
+  .rapor-footer-bar{margin-top:auto!important}
+  .rapor-tbl{
     break-inside:auto!important;page-break-inside:auto!important;overflow:visible!important;max-height:none!important;height:auto!important;
   }
-  .cap-card h4,.sec-bar,.rapor-tbl tr,.refleksi-item,.ttd-wrap,.rapor-footer-bar{
+  .cap-card,.cap-card p,.info-box,.refleksi-box,.refleksi-item,.sec-bar,.ttd-wrap,.rapor-footer-bar,.cap-card h4,.rapor-tbl tr{
     break-inside:avoid!important;page-break-inside:avoid!important;
+    box-decoration-break:slice!important;-webkit-box-decoration-break:slice!important;
+    overflow:visible!important;max-height:none!important;
+  }
+  .cap-card h4,.sec-bar{
+    break-after:avoid!important;page-break-after:avoid!important;
+  }
+  *{
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
   }
   .cap-card h4,.sec-bar{
     break-after:avoid!important;page-break-after:avoid!important;
   }
   .doc-sheet:last-child{page-break-after:auto;break-after:auto}
 }
+
+.tp-class-banner{
+  background:rgba(245,158,11,.13);
+  border:1px solid rgba(251,191,36,.35);
+  border-radius:12px;
+  padding:11px 14px;
+  margin-bottom:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.tp-class-banner strong{color:#fbbf24;font-size:13.5px}
+.tp-existing-preview{
+  background:rgba(15, 23, 42, 0.72);
+  border:1px solid rgba(56, 189, 248, 0.35);
+  border-radius:12px;
+  padding:12px 14px;
+  margin-bottom:14px;
+}
+.tp-existing-title{
+  font-size:12px;
+  font-weight:800;
+  color:#7dd3fc;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-bottom:6px;
+}
+.tp-existing-desc{
+  font-size:13px;
+  line-height:1.5;
+  color:#e2e8f0;
+  margin:0;
+}
+.tp-code-badge{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:800;
+  background:rgba(168,85,247,.25);
+  color:#f0abfc;
+  border:1px solid rgba(240,171,252,.35);
+  margin-right:6px;
+}
+.tp-detail-sub{
+  font-size:12px;
+  color:#cbd5e1;
+  margin-top:4px;
+  line-height:1.4;
+}
+
 </style>
 <style id="dynamicPageStyle">
 @page{size:210mm 297mm;margin:0}
@@ -1042,6 +863,9 @@ textarea.inp{min-height:76px;resize:vertical}
         MASUK APLIKASI
       </button>
     </form>
+    <div style="margin-top:10px;text-align:center;font-size:11.5px;color:#cbd5e1">
+      Belum memiliki akun guru? Silakan hubungi <b>Admin Sekolah</b> untuk didaftarkan.
+    </div>
     <div class="auth-card-copyright">&copy; 2026 Dee 4 Merembu &bull; All Rights Reserved</div>
   </div>
 </section>
@@ -1085,9 +909,9 @@ textarea.inp{min-height:76px;resize:vertical}
       <span>Penilaian</span>
     </button>
     <div class="side-submenu">
-      <button type="button" data-dim="agama" onclick="openDimensi('agama')">&bull; Agama &amp; Budi Pekerti</button>
-      <button type="button" data-dim="jati" onclick="openDimensi('jati')">&bull; Jati Diri</button>
-      <button type="button" data-dim="stem" onclick="openDimensi('stem')">&bull; STEAM &amp; Literasi</button>
+      <button type="button" data-dim="agama" onclick="openDimensi('agama')">• Agama &amp; Budi Pekerti</button>
+      <button type="button" data-dim="jati" onclick="openDimensi('jati')">• Jati Diri</button>
+      <button type="button" data-dim="stem" onclick="openDimensi('stem')">• STEAM &amp; Literasi</button>
     </div>
 
     <button type="button" class="side-link" data-tab="kokur" onclick="navigateTo('kokur')">
@@ -1213,7 +1037,7 @@ textarea.inp{min-height:76px;resize:vertical}
             <div><label class="form-lbl">No. HP &amp; Email Sekolah</label><input id="s_kontak" class="inp" placeholder="Contoh: HP., Email: bhaktiibu1@gmail.com, Website: -"></div>
             <div><label class="form-lbl">Kota/Kabupaten Tanda Tangan Rapor</label><input id="s_kota_default" class="inp" placeholder="Contoh: Mataram"></div>
             <div style="grid-column:1/-1">
-              <label class="form-lbl">Logo Sekolah (Maks. 500 KB — Tampil pada Cover Rapor &amp; Piagam)</label>
+              <label class="form-lbl">Logo Sekolah (Maks. 200 KB — Tampil pada Cover Rapor &amp; Piagam)</label>
               <div class="btn-row" style="margin-top:6px">
                 <input type="file" id="s_logo" accept="image/*" class="inp" style="max-width:340px" onchange="uploadLogo(this)">
                 <button type="button" class="btn-app ghost sm" onclick="resetLogo()">Gunakan Emblem Default</button>
@@ -1232,7 +1056,7 @@ textarea.inp{min-height:76px;resize:vertical}
                 <div class="section-kicker" style="margin-bottom:2px">PENYESUAIAN TIPOGRAFI SEKOLAH</div>
                 <strong style="font-size:15px;color:#fff">Menu Font Dokumen &amp; Cetak Rapor / Piagam</strong>
               </div>
-              <span id="badgeFontAktif" class="badge-pill" style="margin:0">Arial &middot; 10.0pt &middot; Spasi 1.42</span>
+              <span id="badgeFontAktif" class="badge-pill" style="margin:0">Arial · 10.0pt · Spasi 1.42</span>
             </div>
 
             <div class="grid-3">
@@ -1368,7 +1192,7 @@ textarea.inp{min-height:76px;resize:vertical}
 
       <section id="tab-nilai" class="hidden">
         <div class="page-heading">
-          <div><small>CAPAIAN PEMBELAJARAN PAUD</small><h2>Penilaian Perkembangan Anak</h2><p>Pilih siswa lalu klik capaian indikator (BB, MB, BSH, BSB) untuk tiap Tujuan Pembelajaran (TP).</p></div>
+          <div><small>CAPAIAN PEMBELAJARAN PAUD</small><h2>Penilaian Perkembangan Anak</h2><p>Pilih siswa lalu klik capaian indikator (BB, MB, BSH, BSB) untuk tiap elemen.</p></div>
           <div class="page-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
         </div>
 
@@ -1538,9 +1362,10 @@ textarea.inp{min-height:76px;resize:vertical}
             </div>
           </div>
 
+          <!-- Indikator & Saran Otomatis jika Deskripsi Panjang -->
           <div id="longDescAlertRapor" class="long-desc-alert hidden">
             <div id="longDescAlertMsg">
-              Deskripsi rapor cukup panjang. Gunakan kertas <b>F4 (215 &times; 330 mm)</b> atau ukuran huruf <b>9.0&ndash;9.5 pt</b> agar alur halaman cetak lebih efisien dan tetap tidak terpotong.
+              Deskripsi rapor cukup panjang. Gunakan kertas <b>F4 (215 × 330 mm)</b> atau ukuran huruf <b>9.0–9.5 pt</b> agar alur halaman cetak lebih efisien dan tetap tidak terpotong.
             </div>
             <button type="button" class="btn-app sm amber" onclick="applyLongDescRecommendation()">Sesuaikan ke F4 &amp; 9.5pt</button>
           </div>
@@ -1594,9 +1419,6 @@ textarea.inp{min-height:76px;resize:vertical}
                 <option value="m1">Model 1 — Ceria Pelangi &amp; Bintang</option>
                 <option value="m2">Model 2 — Royal Ungu &amp; Emas Nusantara</option>
                 <option value="m3">Model 3 — Taman Hijau &amp; Medali Emas</option>
-                <option value="m4">Model 4 — Emas Klasik &amp; Batik Kawung/Sulur</option>
-                <option value="m5">Model 5 — Langit Biru &amp; Awan Bintang</option>
-                <option value="m6">Model 6 — Nusantara Merah-Emas Prestasi</option>
               </select>
             </div>
             <div>
@@ -1633,13 +1455,6 @@ textarea.inp{min-height:76px;resize:vertical}
               <div style="display:flex;gap:6px;align-items:center">
                 <input type="file" id="inpFotoAnakPiagam" accept="image/*" class="inp" style="padding:7px" onchange="uploadFotoAnakPiagam(this)">
                 <button type="button" class="btn-app ghost sm" onclick="clearFotoAnakPiagam()">Ilustrasi</button>
-              </div>
-            </div>
-            <div>
-              <label class="form-lbl">Background Piagam (Opsional, JPG/PNG, Maks. 3 MB)</label>
-              <div style="display:flex;gap:6px;align-items:center">
-                <input type="file" id="inpBgPiagam" accept="image/*" class="inp" style="padding:7px" onchange="uploadBgPiagam(this)">
-                <button type="button" class="btn-app ghost sm" onclick="clearBgPiagam()">Hapus</button>
               </div>
             </div>
             <div style="grid-column:1/-1">
@@ -1682,29 +1497,6 @@ textarea.inp{min-height:76px;resize:vertical}
         <div class="page-heading">
           <div><small>HAK AKSES ADMIN SEKOLAH</small><h2>Kelola Akun Guru</h2><p>Daftarkan guru yang diizinkan masuk ke aplikasi beserta password/PIN akses masing-masing.</p></div>
           <div class="page-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        </div>
-
-        <div class="card-box">
-          <div class="section-kicker">KEAMANAN ADMIN</div>
-          <h2>Ganti Password / PIN Admin</h2>
-          <p class="muted">Setelah diganti, login admin memakai PIN baru. Gunakan minimal 6 karakter dan jangan bagikan kepada guru.</p>
-          <div class="grid-3">
-            <div>
-              <label class="form-lbl">Password / PIN Lama *</label>
-              <input id="adm_pin_lama" type="password" class="inp" autocomplete="current-password">
-            </div>
-            <div>
-              <label class="form-lbl">Password / PIN Baru *</label>
-              <input id="adm_pin_baru" type="password" class="inp" autocomplete="new-password">
-            </div>
-            <div>
-              <label class="form-lbl">Ulangi PIN Baru *</label>
-              <input id="adm_pin_ulang" type="password" class="inp" autocomplete="new-password">
-            </div>
-          </div>
-          <div class="btn-row" style="margin-top:14px">
-            <button type="button" class="btn-app amber" onclick="changeAdminPin()">Simpan PIN Admin Baru</button>
-          </div>
         </div>
 
         <div class="card-box">
@@ -1765,34 +1557,140 @@ const DEFAULT_ACCOUNTS = {
     nama: "Administrator Sekolah",
     role: "Admin Sekolah",
     isAdmin: true,
-    pin: "111111"
+    pin: "123456"
   }
 };
 const ACCOUNTS_STORAGE_KEY = "rapor_paud_2026_accounts";
 const SESSION_KEY = "rapor_paud_2026_active_user";
 
+// Katalog font lengkap mencakup referensi Arial & Bahnschrift beserta variannya + font sekolah
 const SCHOOL_FONT_CATALOG = {
-  "arial": { label: "Arial", family: "Arial, 'Liberation Sans', Helvetica, sans-serif", weight: "400", stretch: "100%" },
-  "arial-black": { label: "Arial Black", family: "'Arial Black', Arial, Gadget, sans-serif", weight: "900", stretch: "100%" },
-  "arial-narrow": { label: "Arial Narrow", family: "'Arial Narrow', Arial, sans-serif", weight: "400", stretch: "75%" },
-  "arial-rounded": { label: "Arial Rounded MT Bold", family: "'Arial Rounded MT Bold', Arial, 'Trebuchet MS', sans-serif", weight: "700", stretch: "100%" },
-  "arial-unicode": { label: "Arial Unicode MS", family: "'Arial Unicode MS', Arial, sans-serif", weight: "400", stretch: "100%" },
-  "bahnschrift": { label: "Bahnschrift", family: "Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', sans-serif", weight: "400", stretch: "100%" },
-  "bahnschrift-condensed": { label: "Bahnschrift Condensed", family: "Bahnschrift, 'Arial Narrow', sans-serif", weight: "400", stretch: "75%" },
-  "bahnschrift-light": { label: "Bahnschrift Light", family: "Bahnschrift, 'Segoe UI Light', sans-serif", weight: "300", stretch: "100%" },
-  "bahnschrift-light-condensed": { label: "Bahnschrift Light Condensed", family: "Bahnschrift, 'Arial Narrow', sans-serif", weight: "300", stretch: "75%" },
-  "bahnschrift-light-semicondensed": { label: "Bahnschrift Light SemiCondensed", family: "Bahnschrift, 'Arial Narrow', sans-serif", weight: "300", stretch: "87.5%" },
-  "bahnschrift-semibold": { label: "Bahnschrift SemiBold", family: "Bahnschrift, 'Segoe UI Semibold', sans-serif", weight: "600", stretch: "100%" },
-  "bahnschrift-semibold-condensed": { label: "Bahnschrift SemiBold Condensed", family: "Bahnschrift, 'Arial Narrow', sans-serif", weight: "600", stretch: "75%" },
-  "bahnschrift-semibold-semicondensed": { label: "Bahnschrift SemiBold SemiCondensed", family: "Bahnschrift, 'Arial Narrow', sans-serif", weight: "600", stretch: "87.5%" },
-  "bahnschrift-semicondensed": { label: "Bahnschrift SemiCondensed", family: "Bahnschrift, 'Arial Narrow', sans-serif", weight: "400", stretch: "87.5%" },
-  "bahnschrift-semilight": { label: "Bahnschrift SemiLight", family: "Bahnschrift, 'Segoe UI Semilight', sans-serif", weight: "350", stretch: "100%" },
-  "times-new-roman": { label: "Times New Roman", family: "'Times New Roman', Times, Georgia, serif", weight: "400", stretch: "100%" },
-  "calibri": { label: "Calibri", family: "Calibri, 'Segoe UI', Arial, sans-serif", weight: "400", stretch: "100%" },
-  "cambria": { label: "Cambria", family: "Cambria, Georgia, 'Times New Roman', serif", weight: "400", stretch: "100%" },
-  "georgia": { label: "Georgia", family: "Georgia, 'Times New Roman', serif", weight: "400", stretch: "100%" },
-  "verdana": { label: "Verdana", family: "Verdana, Geneva, sans-serif", weight: "400", stretch: "100%" },
-  "tahoma": { label: "Tahoma", family: "Tahoma, Geneva, sans-serif", weight: "400", stretch: "100%" }
+  "arial": {
+    label: "Arial",
+    family: "Arial, 'Liberation Sans', Helvetica, sans-serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "arial-black": {
+    label: "Arial Black",
+    family: "'Arial Black', Arial, Gadget, sans-serif",
+    weight: "900",
+    stretch: "100%"
+  },
+  "arial-narrow": {
+    label: "Arial Narrow",
+    family: "'Arial Narrow', Arial, sans-serif",
+    weight: "400",
+    stretch: "75%"
+  },
+  "arial-rounded": {
+    label: "Arial Rounded MT Bold",
+    family: "'Arial Rounded MT Bold', Arial, 'Trebuchet MS', sans-serif",
+    weight: "700",
+    stretch: "100%"
+  },
+  "arial-unicode": {
+    label: "Arial Unicode MS",
+    family: "'Arial Unicode MS', Arial, sans-serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "bahnschrift": {
+    label: "Bahnschrift",
+    family: "Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', sans-serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "bahnschrift-condensed": {
+    label: "Bahnschrift Condensed",
+    family: "Bahnschrift, 'Arial Narrow', sans-serif",
+    weight: "400",
+    stretch: "75%"
+  },
+  "bahnschrift-light": {
+    label: "Bahnschrift Light",
+    family: "Bahnschrift, 'Segoe UI Light', sans-serif",
+    weight: "300",
+    stretch: "100%"
+  },
+  "bahnschrift-light-condensed": {
+    label: "Bahnschrift Light Condensed",
+    family: "Bahnschrift, 'Arial Narrow', sans-serif",
+    weight: "300",
+    stretch: "75%"
+  },
+  "bahnschrift-light-semicondensed": {
+    label: "Bahnschrift Light SemiCondensed",
+    family: "Bahnschrift, 'Arial Narrow', sans-serif",
+    weight: "300",
+    stretch: "87.5%"
+  },
+  "bahnschrift-semibold": {
+    label: "Bahnschrift SemiBold",
+    family: "Bahnschrift, 'Segoe UI Semibold', sans-serif",
+    weight: "600",
+    stretch: "100%"
+  },
+  "bahnschrift-semibold-condensed": {
+    label: "Bahnschrift SemiBold Condensed",
+    family: "Bahnschrift, 'Arial Narrow', sans-serif",
+    weight: "600",
+    stretch: "75%"
+  },
+  "bahnschrift-semibold-semicondensed": {
+    label: "Bahnschrift SemiBold SemiCondensed",
+    family: "Bahnschrift, 'Arial Narrow', sans-serif",
+    weight: "600",
+    stretch: "87.5%"
+  },
+  "bahnschrift-semicondensed": {
+    label: "Bahnschrift SemiCondensed",
+    family: "Bahnschrift, 'Arial Narrow', sans-serif",
+    weight: "400",
+    stretch: "87.5%"
+  },
+  "bahnschrift-semilight": {
+    label: "Bahnschrift SemiLight",
+    family: "Bahnschrift, 'Segoe UI Semilight', sans-serif",
+    weight: "350",
+    stretch: "100%"
+  },
+  "times-new-roman": {
+    label: "Times New Roman",
+    family: "'Times New Roman', Times, Georgia, serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "calibri": {
+    label: "Calibri",
+    family: "Calibri, 'Segoe UI', Arial, sans-serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "cambria": {
+    label: "Cambria",
+    family: "Cambria, Georgia, 'Times New Roman', serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "georgia": {
+    label: "Georgia",
+    family: "Georgia, 'Times New Roman', serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "verdana": {
+    label: "Verdana",
+    family: "Verdana, Geneva, sans-serif",
+    weight: "400",
+    stretch: "100%"
+  },
+  "tahoma": {
+    label: "Tahoma",
+    family: "Tahoma, Geneva, sans-serif",
+    weight: "400",
+    stretch: "100%"
+  }
 };
 
 function getAllAccounts(){
@@ -1884,66 +1782,66 @@ const TP_LEVEL_DESC = {
 
 const DIM_KB = [
   {id:"agama", nama:"Nilai Agama dan Budi Pekerti", tp:[
-    { kode:"TP-KB-NABP-01", fokus:"Keimanan & Ibadah Dasar", ringkas:"percaya kepada Tuhan Yang Maha Esa serta mulai mengenal dan mempraktikkan ajaran pokok sesuai agama dan kepercayaannya", deskripsi:"Anak mengenal ciptaan Tuhan, menirukan doa harian sederhana sebelum/sesudah kegiatan, dan mengenal tempat ibadah serta salam/sapaan keagamaan." },
-    { kode:"TP-KB-NABP-02", fokus:"Kesehatan & Keselamatan Diri", ringkas:"berpartisipasi aktif dalam menjaga kebersihan, kesehatan, dan keselamatan diri", deskripsi:"Anak terbiasa mencuci tangan dengan sabun, makan makanan bergizi, menjaga kebersihan diri, dan berhati-hati saat bermain di lingkungan PAUD." },
-    { kode:"TP-KB-NABP-03", fokus:"Akhlak & Menghargai Sesama", ringkas:"menghargai sesama manusia dengan berbagai perbedaannya dan mempraktikkan perilaku baik", deskripsi:"Anak mau menyapa teman dan guru, berbagi mainan secara bertahap, serta membiasakan kata tolong, maaf, dan terima kasih." },
-    { kode:"TP-KB-NABP-04", fokus:"Merawat Alam & Makhluk Hidup", ringkas:"menghargai alam dengan cara merawatnya dan menunjukkan rasa sayang terhadap makhluk hidup", deskripsi:"Anak menunjukkan rasa sayang pada hewan dan tanaman di sekitar dengan tidak menyakiti, memetik sembarangan, atau merusak lingkungan." }
+    {kode:"TP-KB-NABP-01", ringkas:"percaya kepada Tuhan Yang Maha Esa serta mulai mengenal dan mempraktikkan ajaran pokok sesuai agama dan kepercayaannya", deskripsi:"Anak mengenal ciptaan Tuhan, menirukan doa harian sederhana sebelum/sesudah kegiatan, dan mengenal tempat ibadah."},
+    {kode:"TP-KB-NABP-02", ringkas:"berpartisipasi aktif dalam menjaga kebersihan, kesehatan, dan keselamatan diri", deskripsi:"Anak terbiasa mencuci tangan dengan sabun, makan makanan bergizi, dan berhati-hati saat bermain."},
+    {kode:"TP-KB-NABP-03", ringkas:"menghargai sesama manusia dengan berbagai perbedaannya dan mempraktikkan perilaku baik", deskripsi:"Anak mau menyapa teman/guru, berbagi mainan, dan mengucapkan kata tolong, maaf, serta terima kasih."},
+    {kode:"TP-KB-NABP-04", ringkas:"menghargai alam dengan cara merawatnya dan menunjukkan rasa sayang terhadap makhluk hidup", deskripsi:"Anak menyayangi hewan dan tanaman di sekitar dengan tidak menyakiti atau merusaknya."}
   ]},
   {id:"jati", nama:"Jati Diri", tp:[
-    { kode:"TP-KB-JD-01", fokus:"Regulasi Emosi & Relasi Sosial", ringkas:"mengenali, mengekspresikan, dan mengelola emosi diri serta membangun hubungan sosial secara sehat", deskripsi:"Anak mampu menunjukkan ekspresi senang, sedih, atau marah secara wajar dan mulai bermain berdampingan maupun bersama teman sebaya." },
-    { kode:"TP-KB-JD-02", fokus:"Identitas Diri & Lingkungan", ringkas:"mengenal dan memiliki perilaku positif terhadap diri dan lingkungan keluarga maupun sekolah", deskripsi:"Anak mengenal identitas diri (nama panggilan, usia, jenis kelamin) serta merasa aman dan nyaman berada di lingkungan sekolah." },
-    { kode:"TP-KB-JD-03", fokus:"Penyesuaian Aturan & Rutinitas", ringkas:"menyesuaikan diri dengan lingkungan, aturan, dan norma yang berlaku", deskripsi:"Anak mulai mengikuti rutinitas kelas dan aturan sederhana seperti mengantre giliran dan membereskan mainan setelah digunakan." },
-    { kode:"TP-KB-JD-04", fokus:"Motorik Kasar, Halus & Taktil", ringkas:"menggunakan fungsi gerak motorik kasar, halus, dan taktil untuk mengeksplorasi lingkungan sekitar", deskripsi:"Anak berlatih berjalan, melompat, meremas, meronce manik besar, dan meraba berbagai tekstur benda dalam kegiatan bermain." }
+    {kode:"TP-KB-JD-01", ringkas:"mengenali, mengekspresikan, dan mengelola emosi diri serta membangun hubungan sosial secara sehat", deskripsi:"Anak mampu menunjukkan ekspresi senang, sedih, atau marah secara wajar dan mulai bermain bersama teman."},
+    {kode:"TP-KB-JD-02", ringkas:"mengenal dan memiliki perilaku positif terhadap diri dan lingkungan keluarga maupun sekolah", deskripsi:"Anak mengenal identitas diri (nama panggilan, usia, jenis kelamin) serta merasa nyaman di lingkungan PAUD."},
+    {kode:"TP-KB-JD-03", ringkas:"menyesuaikan diri dengan lingkungan, aturan, dan norma yang berlaku", deskripsi:"Anak mulai mengikuti rutinitas kelas dan aturan sederhana seperti membereskan mainan setelah dipakai."},
+    {kode:"TP-KB-JD-04", ringkas:"menggunakan fungsi gerak motorik kasar, halus, dan taktil untuk mengeksplorasi lingkungan sekitar", deskripsi:"Anak berlatih berjalan, melompat, meremas, meronce besar, dan meraba berbagai tekstur benda."}
   ]},
   {id:"stem", nama:"Dasar-Dasar Literasi, Matematika, Sains, Rekayasa, Teknologi, dan Seni", tp:[
-    { kode:"TP-KB-STEAM-01", fokus:"Komunikasi Lisan & Menyimak", ringkas:"mengenali dan memahami berbagai informasi serta mengomunikasikan perasaan dan pikiran secara lisan", deskripsi:"Anak merespons cerita bergambar, menjawab pertanyaan sederhana, dan menyampaikan keinginan atau perasaan dengan kalimat pendek." },
-    { kode:"TP-KB-STEAM-02", fokus:"Pramembaca & Pramenulis Awal", ringkas:"menunjukkan minat dan berpartisipasi dalam kegiatan pramembaca dan pramenulis", deskripsi:"Anak tertarik membalik halaman buku cerita dan membuat coretan, garis, atau bentuk bebas menggunakan krayon, pensil warna, atau kapur." },
-    { kode:"TP-KB-STEAM-03", fokus:"Konsep Pramatematika & Sains Awal", ringkas:"mengenali dan menggunakan konsep pramatematika untuk memecahkan masalah sederhana", deskripsi:"Anak mengenal bentuk geometri dasar, ukuran besar-kecil, membilang benda 1-5 dalam bermain, serta mengamati fenomena sederhana di sekitar." },
-    { kode:"TP-KB-STEAM-04", fokus:"Eksplorasi & Apresiasi Seni", ringkas:"mengeksplorasi berbagai proses seni, mengekspresikannya, serta mengapresiasi karya seni", deskripsi:"Anak bereksplorasi mewarnai, menempel, dan bergerak mengikuti irama lagu anak dengan gembira serta menunjukkan ketertarikan pada hasil karya." }
+    {kode:"TP-KB-STEAM-01", ringkas:"mengenali dan memahami berbagai informasi serta mengomunikasikan perasaan dan pikiran secara lisan", deskripsi:"Anak merespons cerita bergambar, menjawab pertanyaan sederhana, dan menyampaikan keinginan dengan kalimat pendek."},
+    {kode:"TP-KB-STEAM-02", ringkas:"menunjukkan minat dan berpartisipasi dalam kegiatan pramembaca dan pramenulis", deskripsi:"Anak tertarik membalik halaman buku cerita dan membuat coretan/garis bebas menggunakan krayon atau kapur."},
+    {kode:"TP-KB-STEAM-03", ringkas:"mengenali dan menggunakan konsep pramatematika untuk memecahkan masalah sederhana", deskripsi:"Anak mengenal bentuk geometri dasar, ukuran besar-kecil, serta membilang benda 1–5 dalam bermain."},
+    {kode:"TP-KB-STEAM-04", ringkas:"mengeksplorasi berbagai proses seni, mengekspresikannya, serta mengapresiasi karya seni", deskripsi:"Anak bereksplorasi mewarnai, menempel, dan bergerak mengikuti irama lagu anak dengan gembira."}
   ]}
 ];
 
 const DIM_TKA = [
   {id:"agama", nama:"Nilai Agama dan Budi Pekerti", tp:[
-    { kode:"TP-TKA-NABP-01", fokus:"Keimanan & Praktik Ibadah", ringkas:"percaya kepada Tuhan Yang Maha Esa serta mulai mengenal dan mempraktikkan ajaran pokok sesuai agama dan kepercayaannya", deskripsi:"Anak mempraktikkan doa harian, gerakan ibadah sederhana, dan menghormati simbol maupun perayaan keagamaan dengan sikap santun." },
-    { kode:"TP-TKA-NABP-02", fokus:"Kebersihan, Kesehatan & Keselamatan", ringkas:"berpartisipasi aktif dalam menjaga kebersihan, kesehatan, dan keselamatan diri sebagai bentuk rasa syukur", deskripsi:"Anak menjaga kebersihan diri dan lingkungan kelas, memilih makanan/jajanan sehat, serta menghindari benda atau situasi berbahaya." },
-    { kode:"TP-TKA-NABP-03", fokus:"Toleransi & Perilaku Berakhlak Mulia", ringkas:"menghargai sesama manusia dengan berbagai perbedaannya dan mempraktikkan perilaku baik dan berakhlak mulia", deskripsi:"Anak berteman tanpa membeda-bedakan, menyimak saat orang lain berbicara, dan menunjukkan sikap santun serta peduli pada teman." },
-    { kode:"TP-TKA-NABP-04", fokus:"Peduli Lingkungan & Makhluk Hidup", ringkas:"menghargai alam dengan cara merawatnya dan menunjukkan rasa sayang terhadap makhluk hidup", deskripsi:"Anak ikut menyiram tanaman, membuang sampah pada tempatnya, dan merawat hewan atau tanaman di sekitar sekolah secara teratur." }
+    {kode:"TP-TKA-NABP-01", ringkas:"percaya kepada Tuhan Yang Maha Esa serta mulai mengenal dan mempraktikkan ajaran pokok sesuai agama dan kepercayaannya", deskripsi:"Anak mempraktikkan doa harian, gerakan ibadah sederhana, dan menghormati simbol/perayaan keagamaan."},
+    {kode:"TP-TKA-NABP-02", ringkas:"berpartisipasi aktif dalam menjaga kebersihan, kesehatan, dan keselamatan diri sebagai bentuk rasa syukur", deskripsi:"Anak menjaga kebersihan diri dan lingkungan kelas, memilih jajanan sehat, serta menghindari benda berbahaya."},
+    {kode:"TP-TKA-NABP-03", ringkas:"menghargai sesama manusia dengan berbagai perbedaannya dan mempraktikkan perilaku baik dan berakhlak mulia", deskripsi:"Anak berteman tanpa membeda-bedakan, mendengarkan saat orang lain berbicara, dan bersikap santun."},
+    {kode:"TP-TKA-NABP-04", ringkas:"menghargai alam dengan cara merawatnya dan menunjukkan rasa sayang terhadap makhluk hidup", deskripsi:"Anak ikut menyiram tanaman, membuang sampah pada tempatnya, dan merawat hewan peliharaan/sekitar."}
   ]},
   {id:"jati", nama:"Jati Diri", tp:[
-    { kode:"TP-TKA-JD-01", fokus:"Pengelolaan Emosi & Kerja Sama", ringkas:"mengenali, mengekspresikan, dan mengelola emosi diri serta membangun hubungan sosial secara sehat", deskripsi:"Anak menyebutkan perasaannya, menenangkan diri saat merasa kecewa atau marah, dan bekerja sama dalam permainan maupun tugas kelompok." },
-    { kode:"TP-TKA-JD-02", fokus:"Identitas Sosial & Bangga Indonesia", ringkas:"mengenal dan memiliki perilaku positif terhadap diri dan lingkungan (keluarga, sekolah, masyarakat, negara, dan dunia) serta rasa bangga sebagai anak Indonesia yang berlandaskan Pancasila", deskripsi:"Anak mengenal peran anggota keluarga dan warga sekolah, lagu kebangsaan atau simbol negara, serta menunjukkan rasa bangga sebagai anak Indonesia." },
-    { kode:"TP-TKA-JD-03", fokus:"Adaptasi Aturan & Kesepakatan", ringkas:"menyesuaikan diri dengan lingkungan, aturan, dan norma yang berlaku", deskripsi:"Anak memahami kesepakatan kelas, menunggu giliran dengan sabar, dan mengikuti aturan permainan serta kegiatan sekolah dengan baik." },
-    { kode:"TP-TKA-JD-04", fokus:"Koordinasi Motorik & Eksplorasi Objek", ringkas:"menggunakan fungsi gerak (motorik kasar, halus, dan taktil) untuk mengeksplorasi dan memanipulasi berbagai objek dan lingkungan sekitar sebagai bentuk pengembangan diri", deskripsi:"Anak terampil melompat satu kaki, melempar dan menangkap bola, menggunting mengikuti pola garis lurus/lengkung, serta membuat kolase atau meronce." }
+    {kode:"TP-TKA-JD-01", ringkas:"mengenali, mengekspresikan, dan mengelola emosi diri serta membangun hubungan sosial secara sehat", deskripsi:"Anak menyebutkan perasaannya, menenangkan diri saat kecewa, dan bekerja sama dalam permainan kelompok."},
+    {kode:"TP-TKA-JD-02", ringkas:"mengenal dan memiliki perilaku positif terhadap diri dan lingkungan (keluarga, sekolah, masyarakat, negara, dan dunia) serta rasa bangga sebagai anak Indonesia yang berlandaskan Pancasila", deskripsi:"Anak mengenal anggota keluarga, peran di sekolah, lagu kebangsaan/simbol negara, dan bangga menjadi anak Indonesia."},
+    {kode:"TP-TKA-JD-03", ringkas:"menyesuaikan diri dengan lingkungan, aturan, dan norma yang berlaku", deskripsi:"Anak memahami kesepakatan kelas, menunggu giliran, dan mengikuti aturan permainan dengan baik."},
+    {kode:"TP-TKA-JD-04", ringkas:"menggunakan fungsi gerak (motorik kasar, halus, dan taktil) untuk mengeksplorasi dan memanipulasi berbagai objek dan lingkungan sekitar sebagai bentuk pengembangan diri", deskripsi:"Anak terampil melompat satu kaki, melempar/menangkap bola, menggunting pola garis lurus/lengkung, dan kolase."}
   ]},
   {id:"stem", nama:"Dasar-Dasar Literasi, Matematika, Sains, Rekayasa, Teknologi, dan Seni", tp:[
-    { kode:"TP-TKA-STEAM-01", fokus:"Menyimak & Mengomunikasikan Gagasan", ringkas:"mengenali dan memahami berbagai informasi serta mengomunikasikan perasaan dan pikiran secara lisan maupun tulisan", deskripsi:"Anak menceritakan kembali isi cerita secara sederhana, mengajukan pertanyaan 'apa/mengapa/bagaimana', dan mengekspresikan idenya melalui coretan atau simbol." },
-    { kode:"TP-TKA-STEAM-02", fokus:"Minat Pramembaca & Pramenulis", ringkas:"menunjukkan minat, kegemaran, dan berpartisipasi dalam kegiatan pramembaca dan pramenulis", deskripsi:"Anak mengenal bunyi huruf awal, simbol atau tulisan di lingkungan sekitar, serta meniru atau menebalkan bentuk huruf dan angka." },
-    { kode:"TP-TKA-STEAM-03", fokus:"Bilangan, Klasifikasi & Pola", ringkas:"mengenali dan menggunakan konsep pramatematika untuk memecahkan masalah di dalam kehidupan sehari-hari", deskripsi:"Anak membilang benda 1-10/20, mengelompokkan benda berdasarkan warna, bentuk, atau ukuran, serta melanjutkan pola sederhana dalam bermain." },
-    { kode:"TP-TKA-STEAM-04", fokus:"Berpikir Kritis, Kreatif & Kolaboratif", ringkas:"menunjukkan kemampuan dasar berpikir kritis, kreatif, dan kolaboratif", deskripsi:"Anak mencoba memecahkan masalah sederhana saat bermain balok, menyusun puzzle, atau percobaan sains dan berdiskusi bersama teman." },
-    { kode:"TP-TKA-STEAM-05", fokus:"Karya Seni & Apresiasi", ringkas:"mengeksplorasi berbagai proses seni, mengekspresikannya, serta mengapresiasi karya seni", deskripsi:"Anak membuat karya lukis, lipatan, atau kerajinan dengan beragam media, menyanyi atau menari, serta memberi tanggapan positif pada karya." }
+    {kode:"TP-TKA-STEAM-01", ringkas:"mengenali dan memahami berbagai informasi serta mengomunikasikan perasaan dan pikiran secara lisan maupun tulisan", deskripsi:"Anak menceritakan kembali isi cerita secara sederhana, mengajukan pertanyaan 'apa/mengapa', dan menuliskan idenya."},
+    {kode:"TP-TKA-STEAM-02", ringkas:"menunjukkan minat, kegemaran, dan berpartisipasi dalam kegiatan pramembaca dan pramenulis", deskripsi:"Anak mengenal bunyi huruf awal, simbol/tulisan di sekitar, serta menebalkan/meniru bentuk huruf dan angka."},
+    {kode:"TP-TKA-STEAM-03", ringkas:"mengenali dan menggunakan konsep pramatematika untuk memecahkan masalah di dalam kehidupan sehari-hari", deskripsi:"Anak membilang 1–10/20, mengelompokkan benda berdasarkan warna/bentuk/ukuran, dan melanjutkan pola AB-AB."},
+    {kode:"TP-TKA-STEAM-04", ringkas:"menunjukkan kemampuan dasar berpikir kritis, kreatif, dan kolaboratif", deskripsi:"Anak mencoba memecahkan masalah sederhana saat bermain balok/sains dan berdiskusi bersama teman."},
+    {kode:"TP-TKA-STEAM-05", ringkas:"mengeksplorasi berbagai proses seni, mengekspresikannya, serta mengapresiasi karya seni", deskripsi:"Anak membuat karya lukis/kerajinan dengan berbagai media, menyanyi/menari, dan memberi komentar positif pada karya."}
   ]}
 ];
 
 const DIM_TKB = [
   {id:"agama", nama:"Nilai Agama dan Budi Pekerti", tp:[
-    { kode:"TP-TKB-NABP-01", fokus:"Praktik Ibadah & Kejujuran", ringkas:"percaya kepada Tuhan Yang Maha Esa dan mempraktikkan ibadah serta ajaran pokok sesuai agama dan kepercayaannya", deskripsi:"Anak melaksanakan doa harian dan tata cara ibadah secara lebih mandiri serta memahami nilai kejujuran, kasih sayang, dan amanah." },
-    { kode:"TP-TKB-NABP-02", fokus:"Kemandirian Hidup Bersih & Sehat", ringkas:"berpartisipasi aktif dalam menjaga kebersihan, kesehatan, dan keselamatan diri secara mandiri", deskripsi:"Anak menjaga kebersihan diri tanpa perlu diingatkan berulang, memilih pola hidup bersih dan sehat, serta memahami cara melindungi diri." },
-    { kode:"TP-TKB-NABP-03", fokus:"Keadilan, Toleransi & Akhlak Mulia", ringkas:"menghargai sesama manusia dengan berbagai perbedaannya serta bersikap jujur, adil, dan berakhlak mulia", deskripsi:"Anak menghargai perbedaan pendapat maupun budaya teman, mengakui kekeliruan secara jujur, dan bersikap adil saat berbagi peran atau alat main." },
-    { kode:"TP-TKB-NABP-04", fokus:"Kelestarian Alam & Empati", ringkas:"menghargai dan merawat kelestarian alam serta menyayangi makhluk hidup", deskripsi:"Anak aktif merawat tanaman atau kebun sekolah, mengurangi sampah plastik, dan menunjukkan kepedulian serta empati terhadap makhluk hidup." }
+    {kode:"TP-TKB-NABP-01", ringkas:"percaya kepada Tuhan Yang Maha Esa dan mempraktikkan ibadah serta ajaran pokok sesuai agama dan kepercayaannya", deskripsi:"Anak melaksanakan doa harian dan tata cara ibadah secara lebih mandiri serta memahami nilai kejujuran dan kasih sayang."},
+    {kode:"TP-TKB-NABP-02", ringkas:"berpartisipasi aktif dalam menjaga kebersihan, kesehatan, dan keselamatan diri secara mandiri", deskripsi:"Anak menjaga kebersihan diri tanpa diingatkan, memilih pola hidup sehat, dan memahami cara melindungi diri."},
+    {kode:"TP-TKB-NABP-03", ringkas:"menghargai sesama manusia dengan berbagai perbedaannya serta bersikap jujur, adil, dan berakhlak mulia", deskripsi:"Anak menghargai perbedaan budaya/pendapat, mengakui kesalahan dengan jujur, dan adil membagi peran/benda."},
+    {kode:"TP-TKB-NABP-04", ringkas:"menghargai dan merawat kelestarian alam serta menyayangi makhluk hidup", deskripsi:"Anak aktif merawat tanaman/kebun, mengurangi sampah plastik, dan menunjukkan empati pada makhluk hidup."}
   ]},
   {id:"jati", nama:"Jati Diri", tp:[
-    { kode:"TP-TKB-JD-01", fokus:"Regulasi Emosi & Penyelesaian Konflik", ringkas:"mengenali, mengekspresikan, dan mengelola emosi diri serta membangun kerja sama dan hubungan sosial secara sehat", deskripsi:"Anak mengelola emosi dengan cara yang tepat, membantu menyelesaikan perbedaan pendapat secara damai, dan bekerja sama menyelesaikan kegiatan." },
-    { kode:"TP-TKB-JD-02", fokus:"Kepercayaan Diri & Cinta Tanah Air", ringkas:"memiliki perilaku positif terhadap diri, lingkungan, dan rasa bangga sebagai anak Indonesia yang berlandaskan Pancasila", deskripsi:"Anak percaya diri atas kemampuannya, mengenal kekayaan budaya Indonesia, dan menunjukkan sikap gotong royong dalam kehidupan sehari-hari." },
-    { kode:"TP-TKB-JD-03", fokus:"Ketaatan Aturan & Tanggung Jawab", ringkas:"menyesuaikan diri dengan lingkungan, aturan, dan norma yang berlaku", deskripsi:"Anak menaati aturan sekolah secara konsisten dan menyelesaikan tugas atau tanggung jawab yang dipilih hingga tuntas." },
-    { kode:"TP-TKB-JD-04", fokus:"Koordinasi Gerak & Keterampilan Halus", ringkas:"menggunakan fungsi gerak (motorik kasar, halus, dan taktil) secara terkoordinasi untuk mengeksplorasi objek dan lingkungan", deskripsi:"Anak menunjukkan koordinasi gerak tubuh yang mantap, melempar/menangkap/menendang tepat sasaran, serta menulis dan menggambar dengan kontrol yang baik." }
+    {kode:"TP-TKB-JD-01", ringkas:"mengenali, mengekspresikan, dan mengelola emosi diri serta membangun kerja sama dan hubungan sosial secara sehat", deskripsi:"Anak mengelola emosi dengan strategi yang tepat, menyelesaikan konflik kecil secara damai, dan bekerja sama tuntas."},
+    {kode:"TP-TKB-JD-02", ringkas:"memiliki perilaku positif terhadap diri, lingkungan, dan rasa bangga sebagai anak Indonesia yang berlandaskan Pancasila", deskripsi:"Anak percaya diri atas kemampuannya, mengenal kekayaan budaya Indonesia, dan menunjukkan sikap gotong royong."},
+    {kode:"TP-TKB-JD-03", ringkas:"menyesuaikan diri dengan lingkungan, mematuhi aturan, dan bertanggung jawab menyelesaikan tugas", deskripsi:"Anak menaati aturan sekolah secara konsisten dan menyelesaikan tugas/tanggung jawab hingga tuntas."},
+    {kode:"TP-TKB-JD-04", ringkas:"menggunakan fungsi gerak (motorik kasar, halus, dan taktil) secara terkoordinasi untuk mengeksplorasi objek dan lingkungan", deskripsi:"Anak menunjukkan koordinasi gerak tubuh yang mantap, melempar/menangkap tepat sasaran, serta menulis/menggambar terkontrol."}
   ]},
   {id:"stem", nama:"Dasar-Dasar Literasi, Matematika, Sains, Rekayasa, Teknologi, dan Seni", tp:[
-    { kode:"TP-TKB-STEAM-01", fokus:"Menyimak & Bertutur Runtut", ringkas:"memahami informasi, menyimak, serta mengomunikasikan gagasan secara runtut dan percaya diri", deskripsi:"Anak menyimak cerita atau instruksi bertahap, menyampaikan gagasan secara runtut di depan kelompok, dan menanggapi isi cerita dengan relevan." },
-    { kode:"TP-TKB-STEAM-02", fokus:"Pramembaca & Pramenulis Kata", ringkas:"menunjukkan kemampuan pramembaca dan pramenulis kata sederhana dengan antusias", deskripsi:"Anak merangkai bunyi huruf atau suku kata, membaca kata/kalimat pendek sederhana, serta menulis nama dan kata sederhana dengan antusias." },
-    { kode:"TP-TKB-STEAM-03", fokus:"Bilangan, Operasi Awal & Pengukuran", ringkas:"menggunakan konsep bilangan, pola, pengukuran, dan pramatematika dalam pemecahan masalah sehari-hari", deskripsi:"Anak membilang maju dan mundur, menjumlah atau mengurang benda konkret, mengenal pola, serta mengukur panjang, berat, atau volume sederhana." },
-    { kode:"TP-TKB-STEAM-04", fokus:"Sains, Rekayasa & Pemecahan Masalah", ringkas:"menunjukkan kemampuan berpikir kritis, kreatif, kolaboratif, serta rasa ingin tahu melalui percobaan sains dan rekayasa sederhana", deskripsi:"Anak membuat dugaan sederhana, mengamati hasil percobaan sains atau rekayasa, dan merancang solusi kreatif bersama teman." },
-    { kode:"TP-TKB-STEAM-05", fokus:"Ekspresi Seni Terencana & Apresiasi", ringkas:"mengeksplorasi berbagai karya seni, mengekspresikannya, serta mengapresiasi karya diri dan teman", deskripsi:"Anak menciptakan karya seni terencana dengan beragam teknik atau bahan serta menceritakan proses dan makna karyanya maupun karya teman." }
+    {kode:"TP-TKB-STEAM-01", ringkas:"memahami informasi, menyimak, serta mengomunikasikan gagasan secara runtut dan percaya diri", deskripsi:"Anak menyimak cerita/instruksi kompleks, menyampaikan gagasan secara runtut di depan kelas, dan menanggapi cerita."},
+    {kode:"TP-TKB-STEAM-02", ringkas:"menunjukkan kemampuan pramembaca dan pramenulis kata sederhana dengan antusias", deskripsi:"Anak merangkai bunyi huruf/suku kata, membaca kata/kalimat pendek sederhana, dan menulis nama/kata sederhana."},
+    {kode:"TP-TKB-STEAM-03", ringkas:"menggunakan konsep bilangan, pola, pengukuran, dan pramatematika dalam pemecahan masalah sehari-hari", deskripsi:"Anak membilang maju/mundur, menjumlah/mengurang benda konkret, mengenal pola kompleks, dan mengukur panjang/berat sederhana."},
+    {kode:"TP-TKB-STEAM-04", ringkas:"menunjukkan kemampuan berpikir kritis, kreatif, kolaboratif, serta rasa ingin tahu melalui percobaan sains dan rekayasa sederhana", deskripsi:"Anak membuat dugaan (hipotesis) sederhana, mengamati hasil percobaan sains/rekayasa, dan merancang solusi kreatif."},
+    {kode:"TP-TKB-STEAM-05", ringkas:"mengeksplorasi berbagai karya seni, mengekspresikannya, serta mengapresiasi karya diri dan teman", deskripsi:"Anak menciptakan karya seni terencana dengan beragam teknik/bahan serta menceritakan makna dan proses karyanya."}
   ]}
 ];
 
@@ -1970,38 +1868,38 @@ const KOKUR_TEMPLATES = {
   ],
   tka: [
     {
-      judul: "Tema: Aku Sayang Bumi - Projek Memilah Sampah & Eco Enzym",
-      teks: "Semester ini ananda {NAMA} melakukan projek Memilah Sampah yang harapannya mampu membangun dua dimensi Profil Pelajar Pancasila, yakni Bergotong royong dan Bernalar kritis. Saat melaksanakan kegiatan projek, ananda {NAMA} dapat bekerja sama dengan teman-temannya, tampak saat membawa limbah kulit buah dari rumah dan memotong-motongnya untuk dijadikan bahan eco enzym. Ananda {NAMA} juga aktif bertanya tentang cara pembuatan eco enzym serta membantu menentukan tempat penyimpanan yang aman."
+      judul: "Tema: Aku Sayang Bumi — Projek Memilah Sampah & Eco Enzym",
+      teks: "Semester ini ananda {NAMA} melakukan projek Memilah Sampah yang membangun dua dimensi Profil Pelajar Pancasila, yakni Bergotong royong dan Bernalar kritis. Saat melaksanakan kegiatan projek, ananda {NAMA} dapat bekerja sama dengan teman-temannya, tampak saat membawa limbah kulit buah dari rumah dan memotong-motongnya untuk dijadikan bahan eco enzym. Ananda {NAMA} juga aktif bertanya tentang cara pembuatan eco enzym serta membantu menentukan tempat penyimpanan yang aman."
     },
     {
-      judul: "Tema: Aku Cinta Indonesia - Mengenal Budaya & Makanan Tradisional",
+      judul: "Tema: Aku Cinta Indonesia — Mengenal Budaya & Makanan Tradisional",
       teks: "Semester ini ananda {NAMA} mengikuti projek Aku Cinta Indonesia untuk menumbuhkan dimensi Berkebinekaan Global dan Bergotong royong. Ananda {NAMA} tampak antusias mengenal pakaian adat daerah, menyanyikan lagu daerah bersama teman, serta bekerja sama menyiapkan hidangan tradisional sederhana dengan penuh rasa bangga."
     },
     {
-      judul: "Tema: Bermain dan Bekerja Sama - Membangun Kota Impian",
+      judul: "Tema: Bermain dan Bekerja Sama — Membangun Kota Impian",
       teks: "Semester ini ananda {NAMA} mengikuti projek Bermain dan Bekerja Sama yang melatih dimensi Bergotong royong dan Kreatif. Dalam kegiatan kelompok, ananda {NAMA} mau mendengarkan ide teman, berbagi balok dan bahan alam, serta bersama-sama menyusun miniatur lingkungan sekolah yang bersih dan rapi."
     }
   ],
   tkb: [
     {
-      judul: "Tema: Aku Sayang Bumi - Daur Ulang Kreatif & Kebun Sekolah",
+      judul: "Tema: Aku Sayang Bumi — Daur Ulang Kreatif & Kebun Sekolah",
       teks: "Semester ini ananda {NAMA} melaksanakan projek Aku Sayang Bumi yang memperkuat dimensi Bernalar kritis, Kreatif, dan Bergotong royong. Ananda {NAMA} mampu membedakan sampah organik dan anorganik, merancang pot tanaman dari botol bekas secara kreatif, serta bekerja sama merawat kebun sayur kelas hingga masa panen."
     },
     {
-      judul: "Tema: Aku Cinta Indonesia - Festival Budaya & Permainan Tradisional",
+      judul: "Tema: Aku Cinta Indonesia — Festival Budaya & Permainan Tradisional",
       teks: "Semester ini ananda {NAMA} mengikuti projek Aku Cinta Indonesia yang mengembangkan dimensi Berkebinekaan Global dan Mandiri. Ananda {NAMA} percaya diri menampilkan tarian kreasi daerah, menghargai keragaman budaya teman-temannya, serta aktif bekerja sama dalam permainan tradisional."
     },
     {
-      judul: "Tema: Imajinasi dan Kreativitasku - Pameran Karya Anak",
+      judul: "Tema: Imajinasi dan Kreativitasku — Pameran Karya Anak",
       teks: "Semester ini ananda {NAMA} melaksanakan projek Imajinasi dan Kreativitasku yang menumbuhkan dimensi Kreatif dan Bernalar kritis. Ananda {NAMA} mampu merencanakan karya dari bahan alam dan barang bekas, menjelaskan proses pembuatannya di depan teman-teman, serta mengapresiasi hasil karya temannya dengan santun."
     }
   ]
 };
 
 const PAPER_DIMS = {
-  A4: {w:"210mm", h:"297mm", label:"A4 (210 x 297 mm)"},
-  F4: {w:"215mm", h:"330mm", label:"F4 / Folio (215 x 330 mm)"},
-  Legal: {w:"216mm", h:"356mm", label:"Legal (216 x 356 mm)"}
+  A4: {w:"210mm", h:"297mm", label:"A4 (210 × 297 mm)"},
+  F4: {w:"215mm", h:"330mm", label:"F4 / Folio (215 × 330 mm)"},
+  Legal: {w:"216mm", h:"356mm", label:"Legal (216 × 356 mm)"}
 };
 
 let activeUser = null;
@@ -2139,7 +2037,7 @@ function handleLogin(e){
   const accounts = getAllAccounts();
   const acc = accounts[kode];
   if(!acc || acc.pin !== pin){
-    showToast("Kode pengguna atau Password/PIN salah.", true);
+    showToast("Kode pengguna atau Password/PIN salah. Hubungi Admin Sekolah jika belum terdaftar.", true);
     return;
   }
   enterApp(acc);
@@ -2217,34 +2115,6 @@ async function deleteGuruAccount(kode){
   saveCustomAccounts(custom);
   renderGuruAccounts();
   showToast("Akun guru berhasil dihapus.");
-}
-
-function changeAdminPin(){
-  if(!activeUser || !activeUser.isAdmin){
-    showToast("Hanya Admin Sekolah yang dapat mengganti PIN.", true);
-    return;
-  }
-  const lama = (document.getElementById("adm_pin_lama").value || "").trim();
-  const baru = (document.getElementById("adm_pin_baru").value || "").trim();
-  const ulang = (document.getElementById("adm_pin_ulang").value || "").trim();
-  const all = getAllAccounts();
-  const acc = all[activeUser.kode];
-  if(!acc){showToast("Akun admin tidak ditemukan.", true);return;}
-  if(!lama || !baru || !ulang){showToast("Semua kolom PIN wajib diisi.", true);return;}
-  if(lama !== acc.pin){showToast("PIN lama tidak sesuai.", true);return;}
-  if(baru.length < 6){showToast("PIN baru minimal 6 karakter.", true);return;}
-  if(baru !== ulang){showToast("Konfirmasi PIN baru tidak sama.", true);return;}
-  if(baru === lama){showToast("PIN baru harus berbeda dari PIN lama.", true);return;}
-
-  let custom = {};
-  try{ custom = JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY)) || {}; }catch(e){}
-  custom[acc.kode] = {...acc, pin: baru, isAdmin: true};
-  saveCustomAccounts(custom);
-  activeUser = custom[acc.kode];
-
-  ["adm_pin_lama","adm_pin_baru","adm_pin_ulang"].forEach(id => document.getElementById(id).value = "");
-  renderGuruAccounts();
-  showToast("PIN admin berhasil diubah.");
 }
 
 function renderGuruAccounts(){
@@ -2471,8 +2341,8 @@ function fillSekolahForm(){
 function updateLogoPreview(){
   const img = document.getElementById("logoPreview");
   const info = document.getElementById("logoInfo");
-  if(db.sekolah.logo){img.src = db.sekolah.logo;info.textContent = "Logo sekolah khusus terpasang.";}
-  else{img.src = DEFAULT_EMBLEM_SVG;info.textContent = "Menggunakan emblem default PAUD Indonesia.";}
+  if(db.sekolah.logo){img.src = db.sekolah.logo;info.textContent = "Logo sekolah khusus terpasang."}
+  else{img.src = DEFAULT_EMBLEM_SVG;info.textContent = "Menggunakan emblem default PAUD Indonesia."}
 }
 
 function uploadLogo(input){
@@ -2809,7 +2679,6 @@ function getTpListForDim(dim){
   if(Array.isArray(dim.tp)) return dim.tp;
   return (dim.ind || []).map((t, i) => ({
     kode: `TP-${String(dim.id || "DIM").toUpperCase()}-0${i + 1}`,
-    fokus: "Capaian Perkembangan",
     ringkas: t,
     deskripsi: t
   }));
@@ -2822,22 +2691,11 @@ function buildRingkasanDeskripsiTP(s, activeDim){
     const key = activeDim.id + i;
     const val = (s.nilai && s.nilai[key]) || "BSH";
     const ketLevel = TP_LEVEL_DESC[val] || TP_LEVEL_DESC.BSH;
-    return `<b>[${esc(item.kode)}]</b> (${esc(val)} - ${esc(LEVEL_MAP[val])}): ${esc(item.deskripsi)} <i>${esc(ketLevel)}</i>`;
+    return `<b>[${esc(item.kode)}]</b> (${esc(val)} – ${esc(LEVEL_MAP[val])}): ${esc(item.deskripsi)} <i>${esc(ketLevel)}</i>`;
   });
   const cat = (s.catatan && s.catatan[activeDim.id]) ? s.catatan[activeDim.id].trim() : "";
   if(cat) bagian.push(`<b>Catatan Guru untuk ${esc(panggilan)}:</b> ${esc(cat)}`);
   return bagian.join(" ");
-}
-
-function getDimRekapCounts(s, activeDim){
-  const tps = getTpListForDim(activeDim);
-  const counts = {BB:0, MB:0, BSH:0, BSB:0};
-  tps.forEach((_, i) => {
-    const val = (s.nilai && s.nilai[activeDim.id + i]) || "BSH";
-    if(counts[val] !== undefined) counts[val]++;
-    else counts.BSH++;
-  });
-  return {counts, total: tps.length};
 }
 
 function renderNilaiPanel(){
@@ -2848,7 +2706,6 @@ function renderNilaiPanel(){
   const activeDim = dims.find(d => d.id === curDim) || dims[0];
   const tps = getTpListForDim(activeDim);
   const shortLabels = {agama:"Agama & Budi Pekerti", jati:"Jati Diri", stem:"STEAM & Literasi"};
-  const rekap = getDimRekapCounts(s, activeDim);
 
   const tabsHtml = dims.map((d, idx) => `<button type="button" class="dim-tab ${d.id === activeDim.id ? "on" : ""}" onclick="switchDimTab('${d.id}')"><span>${idx + 1}</span>${shortLabels[d.id] || d.nama}</button>`).join("");
   const indHtml = tps.map((item, i) => {
@@ -2858,12 +2715,8 @@ function renderNilaiPanel(){
     return `<div class="ind-row">
       <div class="ind-text">
         <div><span class="tp-code-badge">${esc(item.kode)}</span><b>${i + 1}. ${esc(item.ringkas)}</b></div>
-        <div class="tp-meta-chips">
-          <span class="tp-chip">Jenjang: ${esc(s.kelas)}</span>
-          ${item.fokus ? `<span class="tp-chip">Fokus: ${esc(item.fokus)}</span>` : ""}
-        </div>
         <div class="tp-detail-sub"><b>Deskripsi TP:</b> ${esc(item.deskripsi)}</div>
-        <div class="tp-detail-sub" style="color:#fbbf24"><b>Capaian Saat Ini (${esc(val)} - ${esc(LEVEL_MAP[val])}):</b> ${esc(TP_LEVEL_DESC[val] || "")}</div>
+        <div class="tp-detail-sub" style="color:#fbbf24"><b>Capaian Saat Ini (${esc(val)} – ${esc(LEVEL_MAP[val])}):</b> ${esc(TP_LEVEL_DESC[val] || "")}</div>
       </div>
       <div class="seg-pills">${pills}</div>
     </div>`;
@@ -2881,20 +2734,11 @@ function renderNilaiPanel(){
     </div>
     <div class="dim-tabs">${tabsHtml}</div>
     <div class="inner-dark-card">
-      <h2 style="font-size:16px;color:#fbbf24;margin-bottom:10px">${esc(activeDim.nama)} — ${esc(s.kelas)}</h2>
-
-      <div class="tp-rekap-grid">
-        <div class="tp-rekap-box"><span>Belum Berkembang (BB)</span><strong>${rekap.counts.BB} / ${rekap.total} TP</strong></div>
-        <div class="tp-rekap-box"><span>Mulai Berkembang (MB)</span><strong>${rekap.counts.MB} / ${rekap.total} TP</strong></div>
-        <div class="tp-rekap-box"><span>Sesuai Harapan (BSH)</span><strong>${rekap.counts.BSH} / ${rekap.total} TP</strong></div>
-        <div class="tp-rekap-box"><span>Sangat Baik (BSB)</span><strong>${rekap.counts.BSB} / ${rekap.total} TP</strong></div>
-      </div>
-
+      <h2 style="font-size:16px;color:#fbbf24;margin-bottom:8px">${esc(activeDim.nama)} — ${esc(s.kelas)}</h2>
       <div class="tp-existing-preview">
         <div class="tp-existing-title">Deskripsi TP &amp; Capaian yang Sudah Ada (${esc(s.nama)})</div>
         <p class="tp-existing-desc">${previewDeskripsiSudahAda}</p>
       </div>
-
       ${indHtml}
       <label class="form-lbl" style="margin-top:14px">Catatan Pengamatan Autentik Guru (Akan digabung dengan deskripsi TP di atas)</label>
       <textarea class="inp" placeholder="Tuliskan contoh perilaku spesifik anak di kelas..." oninput="saveCatatanDimensi('${s.id}','${activeDim.id}',this.value)">${esc((s.catatan && s.catatan[activeDim.id]) || "")}</textarea>
@@ -3048,7 +2892,7 @@ function evaluateLongDescriptionForRapor(s, paper){
 
   if(totalLen >= 950){
     alertBox.classList.remove("hidden");
-    const saranKertas = paper === "A4" ? "Disarankan menggunakan kertas <b>F4 (215 x 330 mm)</b>" : "Kertas <b>F4</b> sudah aktif";
+    const saranKertas = paper === "A4" ? "Disarankan menggunakan kertas <b>F4 (215 × 330 mm)</b>" : "Kertas <b>F4</b> sudah aktif";
     const saranFont = pt > 9.5 ? `dan ukuran huruf <b>9.5 pt</b>` : `dan ukuran huruf saat ini (<b>${pt.toFixed(1)} pt</b>) sudah ringkas`;
     alertMsg.innerHTML = `<b>Deskripsi Rapor Panjang (${totalLen.toLocaleString("id-ID")} karakter):</b> ${saranKertas} ${saranFont}. Layout otomatis memanjang agar tidak ada teks terpotong.`;
   }else{
@@ -3066,7 +2910,7 @@ function applyLongDescRecommendation(){
     applyTypographyToDocument();
   }
   updatePaperSettings("rapor");
-  showToast("Disesuaikan ke kertas F4 (215 x 330 mm) & ukuran huruf optimal.");
+  showToast("Disesuaikan ke kertas F4 (215 × 330 mm) & ukuran huruf optimal.");
 }
 
 function buildCoverHTML(s, paper){
@@ -3367,56 +3211,57 @@ function buildIsiRaporHTML(s, paper){
   return halamanLaporan1 + halamanLaporan2;
 }
 
-function buildFullRaporForStudent(s, paper, includeCover){
-  let html = "";
-  if(includeCover){
-    html += buildCoverHTML(s, paper);
-    html += buildBiodataHTML(s, paper);
-  }
-  html += buildIsiRaporHTML(s, paper);
-  return html;
+function buildStudentBundleHTML(s, includeCover, paper){
+  return (includeCover ? (buildCoverHTML(s, paper) + buildBiodataHTML(s, paper)) : "") + buildIsiRaporHTML(s, paper);
 }
 
 function renderRaporPreview(){
   const stage = document.getElementById("raporStage");
-  const paper = document.getElementById("selPaperRapor").value || "A4";
-  const includeCover = document.getElementById("chkIncludeCover").checked;
   const s = getActiveStudent("selSiswaRapor");
-  if(!s){
-    evaluateLongDescriptionForRapor(null, paper);
-    stage.innerHTML = `<div class="card-box" style="max-width:520px;margin:0 auto"><p class="muted">Belum ada data siswa untuk dicetak rapornya. Silakan tambahkan siswa pada menu <b>Data Siswa</b> atau klik <b>Isi Data Contoh</b> di Dashboard.</p></div>`;
-    return;
-  }
+  if(!s){stage.innerHTML = `<div class="card-box" style="max-width:520px;margin:0 auto"><p class="muted">Belum ada data siswa. Silakan tambah siswa atau klik "Isi Data Contoh" di Dashboard.</p></div>`;return;}
+  const includeCover = document.getElementById("chkIncludeCover").checked;
+  const paper = document.getElementById("selPaperRapor").value || "A4";
   evaluateLongDescriptionForRapor(s, paper);
-  stage.innerHTML = buildFullRaporForStudent(s, paper, includeCover);
+  stage.innerHTML = buildStudentBundleHTML(s, includeCover, paper);
   setGuideOffsetMm(guideOffsetMm);
+  toggleGuides();
 }
 
 function printSingleRapor(){
   if(!db.siswa.length){showToast("Belum ada data siswa.", true);return;}
   updatePaperSettings("rapor");
-  setTimeout(() => window.print(), 140);
+  setTimeout(() => window.print(), 120);
 }
 
 function printAllRapor(){
   if(!db.siswa.length){showToast("Belum ada data siswa.", true);return;}
-  const paper = document.getElementById("selPaperRapor").value || "A4";
   const includeCover = document.getElementById("chkIncludeCover").checked;
-  updatePaperSettings("rapor");
-  document.getElementById("raporStage").innerHTML = db.siswa.map(s => buildFullRaporForStudent(s, paper, includeCover)).join("");
-  setTimeout(() => {
-    window.print();
-    setTimeout(() => renderRaporPreview(), 400);
-  }, 180);
+  const paper = document.getElementById("selPaperRapor").value || "A4";
+  document.getElementById("raporStage").innerHTML = db.siswa.map(s => buildStudentBundleHTML(s, includeCover, paper)).join("");
+  setGuideOffsetMm(guideOffsetMm);
+  toggleGuides();
+  setTimeout(() => window.print(), 150);
+}
+
+function detectLombaCategoryFromPrestasi(prestasiText){
+  const t = String(prestasiText || "").toLowerCase();
+  if(/warna|lukis|gambar/.test(t)) return "mewarnai";
+  if(/nyanyi|vokal|musik|drum/.test(t)) return "menyanyi";
+  if(/tari|senam/.test(t)) return "menari";
+  if(/hafal|doa|surat|quran|mengaji|adzan/.test(t)) return "hafalan";
+  if(/lari|futsal|bola|olahraga|estafet|sepeda/.test(t)) return "olahraga";
+  if(/cerita|puisi|baca|pidato/.test(t)) return "bercerita";
+  if(/fashion|busana|adat|peragaan/.test(t)) return "fashion";
+  return "piala";
 }
 
 function onChangeSiswaPiagam(){
   const s = getActiveStudent("selSiswaPiagam");
-  if(s){
-    const predInp = document.getElementById("inpPredikatPiagam");
-    if(s.prestasi){
-      const firstPrest = s.prestasi.split("\n")[0].split("|")[0].trim();
-      if(firstPrest) predInp.value = firstPrest.toUpperCase();
+  if(s && s.prestasi){
+    const firstPrestasi = s.prestasi.split("\n")[0].split("|")[0].trim();
+    if(firstPrestasi){
+      document.getElementById("inpPredikatPiagam").value = firstPrestasi.toUpperCase();
+      document.getElementById("selLombaKategori").value = detectLombaCategoryFromPrestasi(firstPrestasi);
     }
   }
   renderPiagamPreview();
@@ -3424,315 +3269,131 @@ function onChangeSiswaPiagam(){
 
 function onChangeKategoriLomba(){
   const cat = document.getElementById("selLombaKategori").value;
-  if(LOMBA_PRESETS[cat]){
-    document.getElementById("inpPredikatPiagam").value = LOMBA_PRESETS[cat];
-  }
+  if(LOMBA_PRESETS[cat]) document.getElementById("inpPredikatPiagam").value = LOMBA_PRESETS[cat];
   renderPiagamPreview();
 }
 
 function uploadFotoAnakPiagam(input){
-  const file = input.files && input.files[0];
-  if(!file) return;
-  if(file.size > 262144){showToast("Ukuran foto anak maksimal 250 KB.", true);input.value = "";return;}
   const s = getActiveStudent("selSiswaPiagam");
-  if(!s) return;
+  const file = input.files && input.files[0];
+  if(!file || !s) return;
+  if(file.size > 260000){showToast("Ukuran foto anak maksimal 250 KB.", true);input.value = "";return;}
   const reader = new FileReader();
-  reader.onload = () => {
-    s.fotoPiagam = reader.result;
-    saveDB();
-    renderPiagamPreview();
-    showToast("Foto anak terpasang pada sertifikat.");
-  };
+  reader.onload = () => {s.fotoPiagam = reader.result;saveDB();renderPiagamPreview();showToast("Foto anak terpasang pada sertifikat.");};
   reader.readAsDataURL(file);
 }
 
 function clearFotoAnakPiagam(){
   const s = getActiveStudent("selSiswaPiagam");
   if(!s) return;
-  delete s.fotoPiagam;
-  const inp = document.getElementById("inpFotoAnakPiagam");
-  if(inp) inp.value = "";
-  saveDB();
-  renderPiagamPreview();
-  showToast("Dikembalikan ke ilustrasi kategori lomba.");
+  s.fotoPiagam = "";document.getElementById("inpFotoAnakPiagam").value = "";saveDB();renderPiagamPreview();showToast("Menggunakan ilustrasi kartun lomba anak.");
 }
 
-function buildCornerOrnamentSVG(color, model){
-  if(model === "m1"){
-    return `<svg viewBox="0 0 64 64" width="100%" height="100%" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg">
-      <path d="M5 58 L5 15 Q5 5 15 5 L58 5" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
-      <polygon points="18,10 20,15 25,15 21,18 22,23 18,20 14,23 15,18 11,15 16,15" fill="#f59e0b"/>
-      <circle cx="10" cy="27" r="3" fill="#38bdf8"/>
-      <circle cx="29" cy="10" r="3" fill="#4ade80"/>
-    </svg>`;
-  }
-  if(model === "m2"){
-    return `<svg viewBox="0 0 64 64" width="100%" height="100%" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4 58 L4 14 Q4 4 14 4 L58 4" fill="none" stroke="#b45309" stroke-width="3.2"/>
-      <path d="M10 46 C10 22, 22 10, 46 10" fill="none" stroke="#6b21a8" stroke-width="2" stroke-dasharray="4 3"/>
-      <circle cx="14" cy="14" r="4.5" fill="#d97706" stroke="#6b21a8" stroke-width="1.5"/>
-      <path d="M22 14 C28 14, 32 18, 32 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
-      <path d="M14 22 C14 28, 18 32, 24 32" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
-    </svg>`;
-  }
-  if(model === "m3"){
-    return `<svg viewBox="0 0 64 64" width="100%" height="100%" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg">
-      <path d="M5 56 L5 15 Q5 5 15 5 L56 5" fill="none" stroke="#047857" stroke-width="3"/>
-      <path d="M10 24 C10 12, 18 8, 28 10 C22 16, 18 20, 10 24 Z" fill="#10b981"/>
-      <path d="M24 10 C12 10, 8 18, 10 28 C16 22, 20 18, 24 10 Z" fill="#059669"/>
-      <circle cx="13" cy="13" r="4" fill="#eab308"/>
-    </svg>`;
-  }
-  if(model === "m4"){
-    return `<svg viewBox="0 0 64 64" width="100%" height="100%" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4 58 L4 12 Q4 4 12 4 L58 4" fill="none" stroke="#92400e" stroke-width="3.4"/>
-      <path d="M9 50 L9 15 Q9 9 15 9 L50 9" fill="none" stroke="#d97706" stroke-width="1.8"/>
-      <circle cx="14" cy="14" r="5" fill="none" stroke="#b45309" stroke-width="2"/>
-      <circle cx="14" cy="14" r="2" fill="#d97706"/>
-      <path d="M19 14 Q27 10 34 15" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M14 19 Q10 27 15 34" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>`;
-  }
-  if(model === "m5"){
-    return `<svg viewBox="0 0 64 64" width="100%" height="100%" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg">
-      <path d="M5 56 L5 16 Q5 5 16 5 L56 5" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
-      <path d="M10 22 C10 16, 16 14, 20 17 C23 13, 30 15, 29 21 C32 22, 31 27, 27 27 L12 27 C9 27, 8 23, 10 22 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
-      <polygon points="36,10 37.5,13.5 41,13.5 38.2,15.6 39.2,19 36,17 32.8,19 33.8,15.6 31,13.5 34.5,13.5" fill="#facc15"/>
-    </svg>`;
-  }
-  return `<svg viewBox="0 0 64 64" width="100%" height="100%" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg">
-    <path d="M4 58 L4 12 Q4 4 12 4 L58 4" fill="none" stroke="#991b1b" stroke-width="3.4"/>
-    <path d="M9 50 L9 15 Q9 9 15 9 L50 9" fill="none" stroke="#d97706" stroke-width="1.8"/>
-    <polygon points="15,7 17.5,12.5 23,13 18.8,16.8 20.1,22.5 15,19.4 9.9,22.5 11.2,16.8 7,13 12.5,12.5" fill="#f59e0b" stroke="#991b1b" stroke-width="1.1"/>
-  </svg>`;
+function buildCornerOrnamentSVG(color){
+  return `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M4 56 L4 14 Q4 4 14 4 L56 4" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/><circle cx="14" cy="14" r="4.5" fill="${color}"/></svg>`;
 }
 
-function buildPiagamBorderOverlaySVG(model){
-  if(model === "m4"){
-    return `<svg class="piagam-border-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="kawungGold" width="28" height="28" patternUnits="userSpaceOnUse">
-          <ellipse cx="14" cy="7" rx="6" ry="10" transform="rotate(45 14 7)" fill="none" stroke="#d97706" stroke-width="1.1" opacity="0.5"/>
-          <ellipse cx="14" cy="21" rx="6" ry="10" transform="rotate(-45 14 21)" fill="none" stroke="#b45309" stroke-width="1.1" opacity="0.5"/>
-          <circle cx="14" cy="14" r="2" fill="#b45309" opacity="0.55"/>
-        </pattern>
-      </defs>
-      <rect x="12" y="12" width="976" height="676" rx="10" fill="none" stroke="url(#kawungGold)" stroke-width="14"/>
-      <rect x="28" y="28" width="944" height="644" rx="6" fill="none" stroke="#92400e" stroke-width="2.2"/>
-    </svg>`;
-  }
-  if(model === "m1"){
-    return `<svg class="piagam-border-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="14" y="14" width="972" height="672" rx="16" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="14 8" opacity="0.55"/>
-      <circle cx="160" cy="22" r="4" fill="#f59e0b" opacity="0.7"/>
-      <circle cx="840" cy="22" r="4" fill="#38bdf8" opacity="0.7"/>
-      <circle cx="160" cy="678" r="4" fill="#10b981" opacity="0.7"/>
-      <circle cx="840" cy="678" r="4" fill="#ec4899" opacity="0.7"/>
-    </svg>`;
-  }
-  if(model === "m6"){
-    return `<svg class="piagam-border-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="14" y="14" width="972" height="672" rx="10" fill="none" stroke="#d97706" stroke-width="2" opacity="0.65"/>
-      <line x1="80" y1="22" x2="920" y2="22" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.5"/>
-      <line x1="80" y1="678" x2="920" y2="678" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.5"/>
-    </svg>`;
-  }
-  return `<svg class="piagam-border-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="14" y="14" width="972" height="672" rx="12" fill="none" stroke="#d97706" stroke-width="1.8" opacity="0.45"/>
-  </svg>`;
-}
-
-let piagamBgDataUrl = "";
-
-function uploadBgPiagam(input){
-  const file = input.files && input.files[0];
-  if(!file) return;
-  if(file.size > 3 * 1024 * 1024){showToast("Ukuran gambar background maks. 3 MB.", true); input.value = ""; return;}
-  const reader = new FileReader();
-  reader.onload = () => {piagamBgDataUrl = reader.result; renderPiagamPreview(); showToast("Background piagam berhasil dipasang.");};
-  reader.readAsDataURL(file);
-}
-
-function clearBgPiagam(){
-  piagamBgDataUrl = "";
-  const inp = document.getElementById("inpBgPiagam");
-  if(inp) inp.value = "";
-  renderPiagamPreview();
-}
-
-function buildPiagamHTML(s, opts){
+function buildPiagamHTML(s){
   const sk = db.sekolah;
+  const model = document.getElementById("selModelPiagam").value || "m1";
+  const judul = document.getElementById("selJudulSertifikat").value || "SERTIFIKAT PENGHARGAAN";
+  const cat = document.getElementById("selLombaKategori").value || "mewarnai";
+  const predikat = document.getElementById("inpPredikatPiagam").value.trim() || "JUARA 1 LOMBA MEWARNAI & MENGGAMBAR";
+  const kalimat = document.getElementById("inpKalimatPiagam").value.trim();
   const logoSrc = sk.logo || DEFAULT_EMBLEM_SVG;
-  const isGirl = s.jk === "Perempuan";
-  const kidMedia = s.fotoPiagam ? `<img src="${s.fotoPiagam}" alt="Foto ${esc(s.nama)}">` : getKidCompetitionSVG(opts.category, isGirl);
   const kota = s.kota || sk.kotaDefault || "Mataram";
   const tgl = formatTanggalIndo(s.tglr);
-  const cornerColors = {m1:"#ec4899", m2:"#b45309", m3:"#047857", m4:"#92400e", m5:"#0284c7", m6:"#991b1b"};
-  const cornerSvg = buildCornerOrnamentSVG(cornerColors[opts.model] || "#b45309", opts.model);
-  const borderOverlaySvg = buildPiagamBorderOverlaySVG(opts.model);
+  const isGirl = s.jk === "Perempuan";
+  const cornerColor = model === "m1" ? "#ec4899" : (model === "m2" ? "#b45309" : "#047857");
+  const visualAnak = s.fotoPiagam ? `<img src="${s.fotoPiagam}" alt="Foto Anak">` : getKidCompetitionSVG(cat, isGirl);
 
   return `
-  <div class="doc-sheet piagam-sheet pg-${opts.model}${piagamBgDataUrl ? " has-bg" : ""}"${piagamBgDataUrl ? ` style="background-image:url('${piagamBgDataUrl}')"` : ""}>
-    ${borderOverlaySvg}
+  <div class="doc-sheet piagam-sheet pg-${model}">
+    <div class="pg-corner tl">${buildCornerOrnamentSVG(cornerColor)}</div>
+    <div class="pg-corner tr">${buildCornerOrnamentSVG(cornerColor)}</div>
+    <div class="pg-corner bl">${buildCornerOrnamentSVG(cornerColor)}</div>
+    <div class="pg-corner br">${buildCornerOrnamentSVG(cornerColor)}</div>
     <div class="piagam-frame">
-      <div class="pg-corner tl">${cornerSvg}</div>
-      <div class="pg-corner tr">${cornerSvg}</div>
-      <div class="pg-corner bl">${cornerSvg}</div>
-      <div class="pg-corner br">${cornerSvg}</div>
-
-      <div class="pg-top-bar">
-        <img src="${logoSrc}" alt="Logo" style="width:50px;height:50px;object-fit:contain">
-        <div>
-          <div class="pg-head">${esc(sk.nama || "SATUAN PAUD")} &bull; TP ${esc(sk.tahun || "2025/2026")}</div>
-          <div class="pg-title">${esc(opts.judul)}</div>
+      <div>
+        <div class="pg-top-bar">
+          <img src="${logoSrc}" alt="Logo" style="width:58px;height:58px;object-fit:contain">
+          <div style="text-align:left">
+            <div class="pg-head">${esc(sk.nama || "SATUAN PENDIDIKAN ANAK USIA DINI")}</div>
+            <div style="font-size:9.5pt;color:#475569">${esc(sk.alamat || "Kurikulum Merdeka Pendidikan Anak Usia Dini")}</div>
+          </div>
         </div>
-        <img src="${logoSrc}" alt="Logo" style="width:50px;height:50px;object-fit:contain">
+        <div class="pg-title">${esc(judul)}</div>
+        <div style="font-size:10.5pt;color:#334155;font-style:italic">Diberikan dengan penuh kebanggaan dan apresiasi kepada:</div>
       </div>
-
       <div class="pg-mid-grid">
-        <div class="pg-kid-badge">${kidMedia}</div>
+        <div class="pg-kid-badge">${visualAnak}</div>
         <div class="pg-center-info">
-          <div style="font-size:10.5pt;color:#475569;font-weight:700">Diberikan dengan bangga kepada ananda:</div>
           <div class="pg-name">${esc(s.nama)}</div>
-          <div style="font-size:10pt;color:#334155;font-weight:700;margin-top:2px">Kelompok: ${esc(s.kelas)} &bull; NISN: ${esc(s.nisn || "-")}</div>
-          <div><span class="pg-predikat">${esc(opts.predikat)}</span></div>
-          <p class="pg-desc">${esc(opts.kalimat)}</p>
+          <div style="font-size:10pt;color:#334155;margin-top:3px">Kelompok <b>${esc(s.kelas)}</b> &bull; Tahun Ajaran ${esc(sk.tahun || "2025/2026")} (${esc(sk.sem || "II (Genap)")})</div>
+          <div class="pg-predikat">&#127942; ${esc(predikat)}</div>
+          <div class="pg-desc">${esc(kalimat)}</div>
         </div>
       </div>
-
       <div class="pg-ttd">
-        <div class="pg-ttd-row">
-          <div>&nbsp;</div>
-          <div>${esc(kota)}, ${esc(tgl)}</div>
-        </div>
-        <div class="pg-ttd-row">
-          <div>Guru Kelas,</div>
-          <div>Kepala Sekolah,</div>
-        </div>
-        <div class="pg-ttd-row pg-ttd-sign">
-          <div></div>
-          <div></div>
-        </div>
-        <div class="pg-ttd-row">
-          <div><b><u>${esc(sk.wali || "........................................")}</u></b></div>
-          <div><b><u>${esc(sk.kepsek || "........................................")}</u></b></div>
-        </div>
-        <div class="pg-ttd-row">
-          <div><span>${sk.nuptkWali ? `NUPTK. ${esc(sk.nuptkWali)}` : "&nbsp;"}</span></div>
-          <div><span>${sk.nuptkKepsek ? `NUPTK. ${esc(sk.nuptkKepsek)}` : "&nbsp;"}</span></div>
-        </div>
+        <div>Mengetahui,<br>Kepala Sekolah<div style="height:42px"></div><b><u>${esc(sk.kepsek || "........................................")}</u></b></div>
+        <div>${esc(kota)}, ${esc(tgl)}<br>Guru Kelas / Panitia Lomba,<div style="height:42px"></div><b><u>${esc(sk.wali || "........................................")}</u></b></div>
       </div>
     </div>
   </div>`;
 }
 
-function getPiagamOpts(){
-  return {
-    category: document.getElementById("selLombaKategori").value || "mewarnai",
-    model: document.getElementById("selModelPiagam").value || "m1",
-    judul: document.getElementById("selJudulSertifikat").value || "SERTIFIKAT PENGHARGAAN",
-    predikat: document.getElementById("inpPredikatPiagam").value.trim() || "JUARA 1 LOMBA ANAK",
-    kalimat: document.getElementById("inpKalimatPiagam").value.trim() || "Atas partisipasi dan prestasi dalam kegiatan lomba anak PAUD."
-  };
-}
-
 function renderPiagamPreview(){
   const stage = document.getElementById("piagamStage");
   const s = getActiveStudent("selSiswaPiagam");
-  if(!s){stage.innerHTML = `<div class="card-box" style="max-width:520px;margin:0 auto"><p class="muted">Belum ada data siswa untuk dibuatkan sertifikat/piagam. Silakan tambahkan siswa atau klik <b>Isi Data Contoh</b> di Dashboard.</p></div>`;return;}
-  stage.innerHTML = buildPiagamHTML(s, getPiagamOpts());
+  if(!s){stage.innerHTML = `<div class="card-box" style="max-width:520px;margin:0 auto"><p class="muted">Belum ada data siswa.</p></div>`;return;}
+  stage.innerHTML = buildPiagamHTML(s);
 }
 
-function printSinglePiagam(){
-  if(!db.siswa.length){showToast("Belum ada data siswa.", true);return;}
-  updatePaperSettings("piagam");
-  setTimeout(() => window.print(), 140);
-}
+function printSinglePiagam(){if(!db.siswa.length){showToast("Belum ada data siswa.", true);return;}updatePaperSettings("piagam");setTimeout(() => window.print(), 120)}
+function printAllPiagam(){if(!db.siswa.length){showToast("Belum ada data siswa.", true);return;}updatePaperSettings("piagam");document.getElementById("piagamStage").innerHTML = db.siswa.map(s => buildPiagamHTML(s)).join("");setTimeout(() => window.print(), 150)}
 
-function printAllPiagam(){
-  if(!db.siswa.length){showToast("Belum ada data siswa.", true);return;}
-  const opts = getPiagamOpts();
-  updatePaperSettings("piagam");
-  document.getElementById("piagamStage").innerHTML = db.siswa.map(s => buildPiagamHTML(s, opts)).join("");
-  setTimeout(() => {window.print();setTimeout(() => renderPiagamPreview(), 400);}, 180);
-}
-
-function refreshBackupText(){if(db) document.getElementById("backupTextarea").value = JSON.stringify(db, null, 2)}
-function downloadBackupJSON(){
-  if(!db) return;
-  triggerDownload(`backup_rapor_paud_${activeCode}_${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(db, null, 2), "application/json");
-  showToast("File backup JSON berhasil diunduh.");
-}
+function refreshBackupText(){document.getElementById("backupTextarea").value = JSON.stringify(db, null, 2)}
+function downloadBackupJSON(){triggerDownload(`backup_rapor_${activeCode}_${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(db, null, 2), "application/json");showToast("File backup JSON berhasil diunduh.")}
 function uploadBackupJSON(input){
   const file = input.files && input.files[0];
   if(!file) return;
   const reader = new FileReader();
-  reader.onload = () => {restoreDataObject(reader.result);input.value = "";};
+  reader.onload = async () => {
+    try{
+      const parsed = JSON.parse(String(reader.result || ""));
+      if(!parsed || !parsed.sekolah || !Array.isArray(parsed.siswa)) throw new Error();
+      const ok = await askConfirm("Pulihkan Data Backup", "Seluruh data siswa dan nilai pada sekolah ini akan diganti dengan data dari file backup. Lanjutkan?");
+      if(!ok) return;
+      db = parsed;
+      normalizeSchoolTypography(db.sekolah);
+      saveDB();applyTypographyToDocument();syncSchoolHeader();fillSekolahForm();refreshAllSelects();refreshBackupText();showToast("Data backup berhasil dipulihkan.");
+    }catch(e){showToast("File JSON backup tidak valid.", true);}
+    input.value = "";
+  };
   reader.readAsText(file);
 }
-function restoreFromTextarea(){restoreDataObject(document.getElementById("backupTextarea").value)}
-function restoreDataObject(rawText){
+async function restoreFromTextarea(){
   try{
-    const parsed = JSON.parse(String(rawText || "").trim());
-    if(!parsed || !Array.isArray(parsed.siswa)){showToast("Struktur JSON backup tidak sesuai.", true);return;}
-    db = {
-      sekolah: {...db.sekolah, ...(parsed.sekolah || {})},
-      siswa: parsed.siswa
-    };
+    const parsed = JSON.parse(document.getElementById("backupTextarea").value.trim());
+    if(!parsed || !parsed.sekolah || !Array.isArray(parsed.siswa)) throw new Error();
+    const ok = await askConfirm("Pulihkan dari Teks JSON", "Ganti data saat ini dengan teks JSON di atas?");
+    if(!ok) return;
+    db = parsed;
     normalizeSchoolTypography(db.sekolah);
-    saveDB();
-    applyTypographyToDocument();
-    syncSchoolHeader();
-    fillSekolahForm();
-    refreshAllSelects();
-    renderDashboard();
-    refreshBackupText();
-    showToast("Data sekolah berhasil dipulihkan!");
-  }catch(e){showToast("JSON tidak valid atau rusak.", true);}
+    saveDB();applyTypographyToDocument();syncSchoolHeader();fillSekolahForm();refreshAllSelects();showToast("Data berhasil dipulihkan.");
+  }catch(e){showToast("Format teks JSON tidak valid.", true);}
 }
 
-(function initDragGuide(){
-  let draggingGuide = null, startY = 0, startOffsetMm = 0;
-  function pxPerMm(){
-    const probe = document.createElement("div");
-    probe.style.width = "100mm";
-    probe.style.position = "absolute";
-    probe.style.visibility = "hidden";
-    document.body.appendChild(probe);
-    const px = probe.getBoundingClientRect().width / 100;
-    probe.remove();
-    return px || 3.78;
-  }
-  document.addEventListener("pointerdown", e => {
-    const label = e.target.closest(".paper-guide-label");
-    if(!label) return;
-    draggingGuide = label.closest(".paper-guide-line");
-    if(!draggingGuide) return;
-    e.preventDefault();
-    startY = e.clientY;
-    startOffsetMm = guideOffsetMm;
-    label.setPointerCapture && label.setPointerCapture(e.pointerId);
-  });
-  document.addEventListener("pointermove", e => {
-    if(!draggingGuide) return;
-    const deltaPx = startY - e.clientY;
-    const deltaMm = deltaPx / pxPerMm();
-    setGuideOffsetMm(startOffsetMm + deltaMm);
-  });
-  document.addEventListener("pointerup", () => {draggingGuide = null;});
-  document.addEventListener("pointercancel", () => {draggingGuide = null;});
+(function initApp(){
+  try{
+    const accounts = getAllAccounts();
+    let savedSession = null;
+    try{ savedSession = localStorage.getItem(SESSION_KEY); }catch(e){}
+    if(savedSession && accounts[savedSession]){
+      enterApp(accounts[savedSession]);
+    }
+  }catch(e){console.error(e)}
 })();
-
-window.addEventListener("DOMContentLoaded", () => {
-  updateLogoPreview();
-  applyTypographyToDocument();
-  let savedCode = null;
-  try{ savedCode = localStorage.getItem(SESSION_KEY); }catch(e){}
-  const accounts = getAllAccounts();
-  if(savedCode && accounts[savedCode]){
-    enterApp(accounts[savedCode]);
-  }
-});
 </script>
 </body>
 </html>

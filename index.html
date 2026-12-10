@@ -519,7 +519,7 @@ textarea.inp{min-height:76px;resize:vertical}
 
 /* HALAMAN 2: DATA DIRI ANAK */
 .biodata-sheet{
-  padding:13mm 13mm 16mm;
+  padding:15mm 15mm 16mm;
   font-family:var(--doc-font-family);
   font-size:var(--doc-font-size);
   line-height:var(--doc-line-height);
@@ -553,7 +553,7 @@ textarea.inp{min-height:76px;resize:vertical}
 
 /* HALAMAN 3+: ISI LAPORAN PERKEMBANGAN PESERTA DIDIK (ANTI-POTONG DESKRIPSI PANJANG) */
 .rapor-sheet{
-  padding:13mm 13mm 14mm;
+  padding:15mm 15mm 14mm;
   font-family:var(--doc-font-family);
   font-size:var(--doc-font-size);
   line-height:var(--doc-line-height);
@@ -3136,12 +3136,8 @@ function buildIsiRaporHTML(s, paper){
       <p>${esc(s.kokur || "-")}</p>
     </div>
 
-    <div class="sec-bar">Refleksi Orang Tua/Wali</div>
-    <div class="refleksi-box">
-      <div class="refleksi-item">1. Apa yang sudah berkembang pada diri anak saya?<div class="write-line"></div></div>
-      <div class="refleksi-item">2. Apa saja yang masih perlu dikembangkan pada diri anak saya?<div class="write-line"></div></div>
-      <div class="refleksi-item" style="margin-bottom:0">3. Langkah-langkah apa yang dapat saya lakukan untuk membantu anak saya mengembangkan hal tersebut?<div class="write-line"></div></div>
-    </div>
+    <div class="sec-bar">Refleksi</div>
+    <div class="info-box" style="min-height:86px">${esc(s.pesan || "-")}</div>
 
     ${buildRaporFooterHTML(s, 1)}
     <div class="paper-guide-line noprint"><span class="paper-guide-label">&#8661; Geser Batas Hal. 1 ${labelPaper}<span class="guide-mm-val">${mmBadge}</span></span></div>
@@ -3149,9 +3145,6 @@ function buildIsiRaporHTML(s, paper){
 
   const halamanLaporan2 = `
   <div class="doc-sheet rapor-sheet">
-    <div class="sec-bar" style="margin-top:0">Informasi Mengenai Perkembangan Anak</div>
-    <div class="info-box" style="min-height:86px">${esc(s.pesan || "-")}</div>
-
     <div class="sec-bar">B. KEGIATAN EKSTRAKURIKULER</div>
     <table class="rapor-tbl">
       <thead><tr><th style="width:36px">No</th><th style="width:42%">Ekstrakurikuler</th><th>Keterangan</th></tr></thead>
